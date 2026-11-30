@@ -267,17 +267,21 @@
       .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
       .hero-ctas-top { margin-bottom: 32px; }
       .hero-note { margin: 20px 0 0; font-size: 14.5px; color: var(--faint); max-width: 32em; }
-      .hero-links {
-        display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 34px;
-        padding-top: 26px; border-top: 1px solid var(--line);
+      .blog-teaser {
+        margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line);
+        max-width: 36em;
       }
-      .hero-links a {
-        display: inline-flex; align-items: center; gap: 9px;
-        font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none;
-        min-height: 40px;
+      .blog-teaser .blog-teaser-tag {
+        margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em;
+        text-transform: uppercase; color: var(--faint);
       }
-      .hero-links a span { color: var(--orange); font-weight: 400; }
-      .hero-links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+      .blog-teaser p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
+      .blog-teaser a {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap;
+      }
+      .blog-teaser a span { color: var(--orange); font-weight: 400; }
+      .blog-teaser a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
 
       /* Vision sections: the two stories that replace My expertise */
       .vision-body { max-width: 44em; }
@@ -1012,7 +1016,7 @@
           <a class="navlink" href="#skills">Skills</a>
           <a class="navlink" href="#case-study">Case study</a>
           <a class="navlink" href="#approach">My approach</a>
-          <a class="navlink" href="blog.html">Blog</a>
+          <a class="navlink" href="blog/">Blog</a>
           <a class="btn btn-white" href="#book-call">Book a call</a>
         </nav>
       </div>
@@ -1032,9 +1036,9 @@
             <div class="hero-ctas">
               <a class="btn btn-orange-line" href="#case-study">View case study</a>
             </div>
-            <div class="hero-links" aria-label="What I do">
-              <a href="#transform-support">Transform your support teams <span aria-hidden="true">&rarr;</span></a>
-              <a href="#connect-systems">Connect your systems, automate the repetitive <span aria-hidden="true">&rarr;</span></a>
+            <div class="blog-teaser">
+              <p class="blog-teaser-tag">From the blog</p>
+              <p>Discover insider tips, research findings, and real experience to help you decide what to automate. <a href="blog/">Read the notes <span aria-hidden="true">&rarr;</span></a></p>
             </div>
           </div>
         </div>
