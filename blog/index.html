@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Notes on customer experience and internal experience: what AI is worth in support, why customers lose trust, and how to build agents that do real work." />
+    <meta property="og:title" content="Customer Experience &amp; Operations Notes | Lever" />
+    <meta property="og:description" content="Notes on customer experience and internal experience: what AI is worth in support, why customers lose trust, and how to build agents that do real work." />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://leverconsultingservices.com/blog/" />
+    <link rel="icon" href="data:," />
+    <title>Customer Experience &amp; Operations Notes | Lever</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        --bg:#060607;
+        --panel:#0d0e10;
+        --panel-2:#121316;
+        --line:#232529;
+        --line-soft:#1a1b1e;
+        --ink:#f2f2f0;
+        --ink-2:#b9bbbe;
+        --ink-3:#7d7f84;
+        --orange:#FB6243;
+        --navy:#28323E;
+        --radius:14px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size:16px;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      /* Grayscale cloudy backdrop, matched to the reference images and pushed to high
+         contrast so it reads at a glance: near-white glows pooled at the top corners,
+         a deep black wave sweeping across the lower half into pure black at the bottom,
+         strong light-to-dark falloff across the whole page. No distinct blobs: every form
+         is stretched wide and heavily blurred so the edges melt into each other, a
+         low-frequency turbulence layer breaks the smoothness into clouds, and heavy fine
+         grain sits over everything. Grey tones only. */
+      .mesh{
+        position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden;
+        background:linear-gradient(180deg, #83848a 0%, #5a5b60 26%, #2c2d30 55%, #0a0a0b 82%, #000000 100%);
+      }
+      /* Bright glows at the top corners, spilling down and fading out */
+      .mesh::before{
+        content:""; position:absolute; inset:-12%;
+        background:
+          radial-gradient(52% 38% at 12% 0%, rgba(255,255,255,.98), transparent 68%),
+          radial-gradient(46% 34% at 92% -2%, rgba(250,250,252,.92), transparent 68%),
+          radial-gradient(80% 44% at 50% -10%, rgba(226,227,231,.55), transparent 70%);
+        filter:blur(34px);
+      }
+      /* The dark wave: a wide black form sweeping diagonally across the lower half */
+      .mesh::after{
+        content:""; position:absolute; inset:-12%;
+        background:
+          radial-gradient(92% 50% at 62% 88%, rgba(0,0,0,1), transparent 70%),
+          radial-gradient(66% 40% at 12% 102%, rgba(0,0,0,.98), transparent 68%),
+          radial-gradient(74% 34% at 90% 64%, rgba(0,0,0,.8), transparent 70%);
+        filter:blur(44px);
+        transform:rotate(-4deg);
+      }
+      .grain{
+        position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:1; mix-blend-mode:overlay;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+        background-size:140px 140px;
+      }
+      /* Low-frequency cloudy mottling under the fine grain, so the forms read as clouds, not smooth gradients */
+      .grain::before{
+        content:""; position:absolute; inset:0; opacity:.85; mix-blend-mode:soft-light;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.017' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23c)'/%3E%3C/svg%3E");
+        background-size:900px 900px;
+        filter:blur(24px);
+      }
+      .grain::after{
+        content:""; position:absolute; inset:0; opacity:.6; mix-blend-mode:soft-light;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n2)' opacity='0.7'/%3E%3C/svg%3E");
+        background-size:90px 90px;
+      }
+      .wrap{ max-width:1160px; margin:0 auto; padding:0 clamp(18px, 4.5vw, 56px); }
+
+      /* ---------- Intro ---------- */
+      .intro{ padding:clamp(40px,6vw,64px) 0 4px; max-width:640px; }
+      .intro h1{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(34px, 4.8vw, 50px); line-height:1.04; font-weight:700;
+        letter-spacing:-.01em; margin:0 0 14px;
+        text-shadow:0 1px 14px rgba(0,0,0,.5), 0 0 3px rgba(0,0,0,.35);
+      }
+      .intro p{ color:var(--ink-2); margin:0; font-size:clamp(16px,1.8vw,18.5px); line-height:1.6; text-shadow:0 1px 14px rgba(0,0,0,.5), 0 0 3px rgba(0,0,0,.35); }
+      .intro p strong{ color:var(--ink); font-weight:600; }
+
+      .card:focus-visible, .btn:focus-visible, a:focus-visible{
+        outline:2px solid var(--orange); outline-offset:2px;
+      }
+
+      /* ---------- Card grid ---------- */
+      .grid{
+        display:grid; grid-template-columns:repeat(2, 1fr); gap:22px;
+        padding:26px 0 48px;
+      }
+      @media (max-width:760px){ .grid{ grid-template-columns:1fr; } }
+
+      .card{
+        background:linear-gradient(180deg, var(--panel-2), var(--panel));
+        border:1px solid var(--line); border-radius:var(--radius);
+        padding:22px 22px 18px; cursor:pointer; text-align:left; width:100%;
+        display:flex; flex-direction:column; gap:14px; color:inherit; font:inherit;
+        transition:border-color .18s ease;
+      }
+      .card:hover{ border-color:#3a3d42; }
+      .card-date{ color:var(--ink-3); font-size:13px; }
+      .card .post-text{ display:flex; flex-direction:column; gap:10px; }
+      .card .para{ display:block; color:var(--ink-2); font-size:15px; margin:0; text-align:left; }
+      
+      
+      .card h2{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(23px, 2.4vw, 27px); line-height:1.12; font-weight:700; margin:0; letter-spacing:-.005em;
+      }
+      
+      .chartbox{
+        border:1px solid var(--line-soft); border-radius:10px; padding:16px 16px 10px;
+        background:
+          radial-gradient(300px 160px at 95% 0%, rgba(200,203,209,.08), transparent 60%),
+          radial-gradient(340px 220px at 0% 110%, rgba(150,154,162,.12), transparent 60%),
+          #0a0b0c;
+      }
+      .chartbox svg{ display:block; width:100%; height:auto; }
+      /* The trust chart is the actual post infographic image, shown full-bleed without the chart frame */
+      .chartbox.flush{ padding:0; background:none; border:none; }
+      .chartbox.flush img{ display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line-soft); }
+      .post .chartbox.flush{ padding:0; }
+      .card-foot{
+        display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:14px;
+        border-top:1px solid var(--line-soft);
+      }
+      .open{
+        display:inline-flex; align-items:center; gap:8px;
+        font-weight:600; font-size:14px; color:var(--ink);
+        border:1px solid var(--line); background:var(--panel-2);
+        padding:8px 16px; border-radius:999px; line-height:1;
+      }
+      .card:hover .open{ border-color:var(--orange); }
+      .open .arr{ color:var(--orange); }
+
+      /* ---------- Post page view ---------- */
+      
+      .backrow{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:22px; }
+      .btn{
+        appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--ink);
+        font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:9px 18px; min-height:40px; cursor:pointer;
+      }
+      .btn:hover{ border-color:#3a3d42; }
+      .btn .arr{ color:var(--orange); }
+      
+      .post{ max-width:680px; }
+      .post .meta{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; color:var(--ink-3); font-size:13px; margin-bottom:14px; }
+      .post h2{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(32px, 4.6vw, 46px); line-height:1.05; font-weight:700; margin:0 0 20px; letter-spacing:-.01em;
+      }
+      .post .chartbox{ margin:6px 0 26px; padding:20px 20px 12px; }
+      .post p{ color:#dcdedd; font-size:16.5px; margin:0 0 16px; }
+      /* Direct answer up top: the first thing a reader or answer engine sees */
+      .post .answer{
+        color:var(--ink); font-size:17.5px; line-height:1.6; font-weight:500;
+        border:1px solid var(--line); border-radius:10px; background:var(--panel);
+        padding:16px 18px; margin:0 0 22px;
+      }
+      .post h3{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(22px, 2.6vw, 27px); line-height:1.15; font-weight:700;
+        letter-spacing:-.005em; margin:30px 0 12px;
+      }
+      .post h3:first-of-type{ margin-top:4px; }
+      .faq{ margin-top:34px; border-top:1px solid var(--line-soft); padding-top:6px; }
+      .faq h3{ margin-top:20px; }
+      .faq h4{ font-size:16px; font-weight:700; margin:20px 0 6px; color:var(--ink); }
+      .faq p{ margin:0; }
+      .related{ margin-top:34px; border-top:1px solid var(--line-soft); padding-top:6px; }
+      .related h3{ margin-top:20px; }
+      .related ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+      .related li a{ color:var(--ink-2); text-decoration:none; font-size:15.5px; }
+      .related li a:hover{ color:var(--ink); }
+      .related li a .arr{ color:var(--orange); }
+      .post p em{ font-style:italic; }
+      .post blockquote{
+        margin:0 0 16px; padding:2px 0 2px 18px; border-left:2px solid var(--orange);
+        color:var(--ink); font-size:16.5px;
+      }
+      .post .source{
+        margin-top:26px; padding-top:16px; border-top:1px solid var(--line-soft);
+        color:var(--ink-3); font-size:13.5px;
+      }
+      .post .source b{ color:var(--ink-2); font-weight:600; }
+      .post .cta{ margin-top:32px; }
+      .cta-btn{
+        display:inline-flex; align-items:center; gap:9px;
+        background:var(--orange); color:#170c08; text-decoration:none;
+        font-weight:700; font-size:15.5px; line-height:1;
+        padding:14px 26px; min-height:48px; border-radius:999px;
+      }
+      .cta-btn:hover{ background:#ff7355; }
+      .cta-btn .arr{ font-weight:700; }
+      .postnav{ display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ transition:none !important; }
+      }
+    
+      /* ---------- Static-site additions ---------- */
+      .topbar{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0 0; }
+      .topbar a{ color:var(--ink-2); text-decoration:none; font-size:14px; font-weight:600; }
+      .topbar a.brand{ color:var(--ink); letter-spacing:.08em; font-weight:800; }
+      .topbar a:hover{ color:var(--ink); }
+      .topbar a.book{ color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:8px 16px; }
+      .topbar a.book:hover{ border-color:var(--orange); }
+      a.card{ text-decoration:none; }
+      .btn{ text-decoration:none; display:inline-flex; align-items:center; }
+      .btn[aria-disabled="true"]{ opacity:.4; pointer-events:none; }
+      a:focus-visible, .card:focus-visible, .btn:focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
+      footer a{ color:var(--ink-2); text-decoration:none; }
+      footer a:hover{ color:var(--ink); }
+      .postview{ display:block; padding:30px 0 10px; }
+
+    </style>
+  </head>
+  <body>
+    <div class="mesh" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+<header class="topbar">
+  <a class="brand" href="/">LEVER</a>
+  <a class="book" href="https://leverconsultingservices.com/#book-call">Book a call</a>
+</header>
+      <section class="intro">
+        <h1>Notes on CX and IX</h1>
+        <p><strong>Stick around and learn more about how to improve your CX and IX.</strong></p>
+      </section>
+      <main class="grid">
+      <a class="card" href="what-ai-is-actually-worth-in-support.html" aria-label="Read more: What AI is actually worth in support">
+  <span class="card-date">Nov 29, 2026</span>
+  <h2>What AI is actually worth in support</h2>
+  <span class="chartbox"><svg viewBox="0 0 460 168" role="img" aria-label="Bar chart: all agents resolved 14 percent more issues per hour with AI help; newest agents improved 35 percent."><text x="0" y="14" fill="#8b9096" font-size="11" letter-spacing="1.5">ISSUES RESOLVED PER HOUR, CHANGE WITH AI</text><text x="0" y="52" fill="#f2f2f0" font-size="13">All agents</text><rect x="0" y="60" width="150" height="16" rx="2" fill="#8b9096"/><text x="160" y="74" fill="#f2f2f0" font-size="15" font-weight="700">+14%</text><text x="0" y="106" fill="#f2f2f0" font-size="13">Newest agents</text><rect x="0" y="114" width="375" height="16" rx="2" fill="#FB6243"/><text x="385" y="128" fill="#FB6243" font-size="15" font-weight="700">+35%</text><text x="0" y="156" fill="#5a5e63" font-size="11">5,172 agents, one large software company</text></svg></span>
+  <span class="post-text"><span class="para">Researchers followed 5,172 customer support agents after they got an AI assistant. On average they resolved 14% more…</span></span>
+  <span class="card-foot"><span class="open">Read more <span class="arr">&rarr;</span></span></span>
+</a>
+      <a class="card" href="why-customers-still-hate-most-of-it.html" aria-label="Read more: Why customers still hate most of it">
+  <span class="card-date">Dec 2, 2026</span>
+  <h2>Why customers still hate most of it</h2>
+  <span class="chartbox flush"><img src="../assets/lever-infographic-2-v3.webp" alt="Customer trust over one conversation: trust holds high, drops sharply at a breakdown, and recovers only partway after a later task goes well." loading="lazy" /></span>
+  <span class="post-text"><span class="para">Most AI support fails for a reason that has nothing to do with how smart the bot is. Trust did not fall based on how…</span></span>
+  <span class="card-foot"><span class="open">Read more <span class="arr">&rarr;</span></span></span>
+</a>
+      <a class="card" href="what-to-build-instead.html" aria-label="Read more: What to build instead">
+  <span class="card-date">Dec 5, 2026</span>
+  <h2>What to build instead</h2>
+  <span class="chartbox"><svg viewBox="0 0 460 178" role="img" aria-label="Diagram: an AI agent connected to orders, inventory, CRM and billing can pull tracking, start a warranty replacement and process a refund inside the conversation."><text x="0" y="14" fill="#8b9096" font-size="11" letter-spacing="1.5">CONNECTED TO THE SYSTEMS, THE AGENT CAN ACT</text><rect x="150" y="34" width="160" height="34" rx="8" fill="none" stroke="#FB6243" stroke-width="1.5"/><text x="230" y="56" fill="#f2f2f0" font-size="13.5" font-weight="600" text-anchor="middle">AI agent</text><line x1="180" y1="68" x2="70" y2="102" stroke="#3a3d42" stroke-width="1.5"/><line x1="230" y1="68" x2="230" y2="102" stroke="#3a3d42" stroke-width="1.5"/><line x1="280" y1="68" x2="390" y2="102" stroke="#3a3d42" stroke-width="1.5"/><rect x="6" y="104" width="128" height="30" rx="8" fill="#121316" stroke="#2c2e33"/><text x="70" y="124" fill="#f2f2f0" font-size="12.5" text-anchor="middle">Pull the tracking</text><rect x="166" y="104" width="128" height="30" rx="8" fill="#121316" stroke="#2c2e33"/><text x="230" y="124" fill="#f2f2f0" font-size="12.5" text-anchor="middle">Start a replacement</text><rect x="326" y="104" width="128" height="30" rx="8" fill="#121316" stroke="#2c2e33"/><text x="390" y="124" fill="#f2f2f0" font-size="12.5" text-anchor="middle">Process the refund</text><text x="230" y="162" fill="#5a5e63" font-size="11.5" text-anchor="middle">Orders &middot; Inventory &middot; CRM &middot; Billing</text></svg></span>
+  <span class="post-text"><span class="para">Here is what matters most in a support agent, human or AI. Can it actually do the thing. Pull the tracking, start the…</span></span>
+  <span class="card-foot"><span class="open">Read more <span class="arr">&rarr;</span></span></span>
+</a>
+      <a class="card" href="the-turnover-problem.html" aria-label="Read more: The turnover problem">
+  <span class="card-date">Dec 8, 2026</span>
+  <h2>The turnover problem</h2>
+  <span class="chartbox"><svg viewBox="0 0 460 196" role="img" aria-label="Bar chart: annual turnover is about 30 percent for customer support reps and about 20 percent each for order entry and sales support."><text x="0" y="14" fill="#8b9096" font-size="11" letter-spacing="1.5">ANNUAL TURNOVER BY ROLE</text><text x="0" y="50" fill="#f2f2f0" font-size="13">Customer support reps</text><rect x="0" y="58" width="300" height="15" rx="2" fill="#FB6243"/><text x="310" y="71" fill="#FB6243" font-size="14" font-weight="700">30%</text><text x="0" y="102" fill="#f2f2f0" font-size="13">Order entry</text><rect x="0" y="110" width="200" height="15" rx="2" fill="#8b9096"/><text x="210" y="123" fill="#f2f2f0" font-size="14" font-weight="700">20%</text><text x="0" y="154" fill="#f2f2f0" font-size="13">Sales support</text><rect x="0" y="162" width="200" height="15" rx="2" fill="#8b9096"/><text x="210" y="175" fill="#f2f2f0" font-size="14" font-weight="700">20%</text></svg></span>
+  <span class="post-text"><span class="para">About 30 percent of customer support reps leave every year. Every one of them took months to train, and when they…</span></span>
+  <span class="card-foot"><span class="open">Read more <span class="arr">&rarr;</span></span></span>
+</a>
+      <a class="card" href="the-first-ten-seconds.html" aria-label="Read more: The first ten seconds">
+  <span class="card-date">Dec 11, 2026</span>
+  <h2>The first ten seconds</h2>
+  <span class="chartbox"><svg viewBox="0 0 460 168" role="img" aria-label="Three panels comparing voice agent introductions: too long makes callers impatient, too short gets one-word answers, and a brief intro with one specific question works."><text x="0" y="14" fill="#8b9096" font-size="11" letter-spacing="1.5">THE FIRST TEN SECONDS OF THE CALL</text><rect x="0" y="30" width="142" height="118" rx="8" fill="#121316" stroke="#2c2e33"/><rect x="154" y="30" width="142" height="118" rx="8" fill="#121316" stroke="#2c2e33"/><rect x="308" y="30" width="142" height="118" rx="8" fill="#121316" stroke="#FB6243" stroke-width="1.5"/><text x="14" y="56" fill="#5a5e63" font-size="11" letter-spacing="1">TOO LONG</text><text x="14" y="80" fill="#f2f2f0" font-size="12.5">A paragraph of</text><text x="14" y="97" fill="#f2f2f0" font-size="12.5">greeting first</text><text x="14" y="126" fill="#8b9096" font-size="11.5">Callers reach for</text><text x="14" y="141" fill="#8b9096" font-size="11.5">a human</text><text x="168" y="56" fill="#5a5e63" font-size="11" letter-spacing="1">TOO SHORT</text><text x="168" y="80" fill="#f2f2f0" font-size="12.5">&ldquo;How can I help</text><text x="168" y="97" fill="#f2f2f0" font-size="12.5">you today?&rdquo;</text><text x="168" y="126" fill="#8b9096" font-size="11.5">One-word answers,</text><text x="168" y="141" fill="#8b9096" font-size="11.5">no context</text><text x="322" y="56" fill="#FB6243" font-size="11" letter-spacing="1">JUST RIGHT</text><text x="322" y="80" fill="#f2f2f0" font-size="12.5">Brief intro, one</text><text x="322" y="97" fill="#f2f2f0" font-size="12.5">specific question</text><text x="322" y="126" fill="#8b9096" font-size="11.5">A normal support</text><text x="322" y="141" fill="#8b9096" font-size="11.5">conversation</text></svg></span>
+  <span class="post-text"><span class="para">The first ten seconds of an AI voice call decide whether it resolves or escalates. The version that worked was a…</span></span>
+  <span class="card-foot"><span class="open">Read more <span class="arr">&rarr;</span></span></span>
+</a>
+      </main>
+<footer>
+  <div class="rule">
+    <span>LEVER &middot; Buy back your time.</span>
+    <span><a href="/">Back to site</a> &nbsp;&middot;&nbsp; <a href="https://leverconsultingservices.com/#book-call">Book a call</a></span>
+  </div>
+</footer>
+    </div>
+  </body>
+</html>
