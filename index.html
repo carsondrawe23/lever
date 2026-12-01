@@ -947,6 +947,7 @@
       }
       .bookform label.flabel .opt { color: var(--faint); font-weight: 400; }
       .bookform input[type="text"],
+      .bookform input[type="email"],
       .bookform input[type="tel"] {
         width: 100%; min-height: 52px; padding: 12px 14px;
         background: rgba(255, 255, 255, 0.04);
@@ -954,8 +955,10 @@
         color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.4;
       }
       .bookform input[type="text"]::placeholder,
+      .bookform input[type="email"]::placeholder,
       .bookform input[type="tel"]::placeholder { color: var(--faint); }
       .bookform input[type="text"]:focus,
+      .bookform input[type="email"]:focus,
       .bookform input[type="tel"]:focus {
         outline: 1px solid var(--orange); outline-offset: 2px; border-color: var(--orange);
       }
@@ -1011,12 +1014,14 @@
       body.book-light .bookform label.flabel { color: #0a0a0b; }
       body.book-light .bookform label.flabel .opt { color: #8a8a85; }
       body.book-light .bookform input[type="text"],
+      body.book-light .bookform input[type="email"],
       body.book-light .bookform input[type="tel"] {
         background: rgba(255, 255, 255, 0.55);
         border-color: rgba(0, 0, 0, 0.22);
         color: #101012;
       }
       body.book-light .bookform input[type="text"]::placeholder,
+      body.book-light .bookform input[type="email"]::placeholder,
       body.book-light .bookform input[type="tel"]::placeholder { color: #8a8a85; }
       body.book-light .bookform .check span { color: #3d3d3a; }
       body.book-light .bookform .btn-white { background: #0a0a0b; color: #f4f4f1; }
@@ -1443,7 +1448,16 @@
       <section class="block" style="padding-top:24px;">
         <div class="wrap">
           <div class="bookform-wrap">
-            <form class="bookform" id="book-form" method="post">
+            <form class="bookform" id="book-form" method="post" action="https://formsubmit.co/carsondrawe23@gmail.com">
+              <!-- FormSubmit (formsubmit.co) emails each submission to Carson.
+                   _next is the no-JavaScript fallback return address; with
+                   JavaScript on, the submit handler below sends via AJAX and
+                   the visitor never leaves this page. -->
+              <input type="hidden" name="_subject" value="New Book a call request from the lever website" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_next" value="https://leverconsultingservices.com/?booked=1#book-call" />
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="field-row">
                 <div class="field">
                   <label class="flabel" for="bf-first">First name</label>
@@ -1453,6 +1467,10 @@
                   <label class="flabel" for="bf-last">Last name</label>
                   <input type="text" id="bf-last" name="last_name" autocomplete="family-name" required />
                 </div>
+              </div>
+              <div class="field">
+                <label class="flabel" for="bf-email">Email</label>
+                <input type="email" id="bf-email" name="email" autocomplete="email" required />
               </div>
               <div class="field">
                 <label class="flabel" for="bf-company">Company name</label>
@@ -1472,7 +1490,7 @@
               </label>
               <button class="btn btn-white" type="submit">Request a call</button>
               <div class="form-done" id="form-done" hidden>
-                <strong>Thanks, that&rsquo;s ready to send.</strong> Your email app should open with your details filled in, addressed to me. Just hit send in there and I&rsquo;ll get it. If nothing opened, email me directly at <a href="mailto:carsondrawe23@gmail.com">carsondrawe23@gmail.com</a>.
+                <strong>Thanks, I&rsquo;ve got it.</strong> Your details are on their way to me and I&rsquo;ll get back to you shortly to set up a time.
               </div>
             </form>
           </div>
@@ -1574,11 +1592,29 @@
         window.addEventListener('hashchange', route);
         route();
 
-        // Book-a-call form: this page has no server, so submitting
-        // hands the details to the visitor's own email app as a
-        // pre-addressed, pre-filled message to Carson, the same way
-        // the old Book a call button worked.
+        // Book-a-call form: submissions go to FormSubmit
+        // (formsubmit.co), which emails them to Carson. The form's
+        // action is the plain FormSubmit endpoint, so it still works
+        // with JavaScript off (FormSubmit redirects back to
+        // ?booked=1#book-call via the _next field). With JavaScript
+        // on, this handler sends the same details by AJAX so the
+        // visitor stays on the page and sees the confirmation below.
         var bookForm = document.getElementById('book-form');
+        var formDone = document.getElementById('form-done');
+        function showFormDone(html) {
+          formDone.innerHTML = html;
+          formDone.hidden = false;
+        }
+        var DONE_OK = '<strong>Thanks, I&rsquo;ve got it.</strong> Your details are on their way to me and I&rsquo;ll get back to you shortly to set up a time.';
+        var DONE_ERR = '<strong>Hmm, that didn&rsquo;t go through.</strong> Please try once more, or email me directly at <a href="mailto:carsondrawe23@gmail.com">carsondrawe23@gmail.com</a> and I&rsquo;ll pick it up from there.';
+        // Return visit from the no-JavaScript redirect: show the
+        // confirmation and tidy the URL back to plain #book-call.
+        if (/[?&]booked=1(&|$)/.test(window.location.search)) {
+          showFormDone(DONE_OK);
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + '#book-call');
+          }
+        }
         if (bookForm) {
           bookForm.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -1588,23 +1624,53 @@
             }
             var first = val('bf-first');
             var last = val('bf-last');
-            var lines = [
-              'Hi Carson,',
-              '',
-              "I'd like to book a call with lever.",
-              '',
-              'Name: ' + first + ' ' + last,
-              'Company: ' + val('bf-company'),
-              'Title: ' + val('bf-title')
-            ];
-            var phone = val('bf-phone');
-            if (phone) lines.push('Phone: ' + phone);
-            lines.push('Marketing emails: ' + (document.getElementById('bf-marketing').checked ? 'Yes, okay to send' : 'No'));
-            var subject = 'Booking a call with lever: ' + first + ' ' + last + ', ' + val('bf-company');
-            window.location.href = 'mailto:carsondrawe23@gmail.com?subject='
-              + encodeURIComponent(subject)
-              + '&body=' + encodeURIComponent(lines.join('\n'));
-            document.getElementById('form-done').hidden = false;
+            var email = val('bf-email');
+            var company = val('bf-company');
+            var payload = {
+              'First name': first,
+              'Last name': last,
+              'Email': email,
+              'Company': company,
+              'Title': val('bf-title'),
+              'Phone': val('bf-phone') || '(not provided)',
+              'Marketing emails': document.getElementById('bf-marketing').checked ? 'Yes, okay to send' : 'No',
+              _subject: 'Booking a call with lever: ' + first + ' ' + last + ', ' + company,
+              _replyto: email,
+              _template: 'table',
+              _captcha: 'false',
+              _honey: bookForm.querySelector('input[name="_honey"]').value
+            };
+            var btn = bookForm.querySelector('button[type="submit"]');
+            var btnText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sending…';
+            fetch('https://formsubmit.co/ajax/carsondrawe23@gmail.com', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            }).then(function (res) {
+              return res.json().then(function (data) {
+                return { ok: res.ok, data: data };
+              });
+            }).then(function (result) {
+              var success = result.ok && result.data && (result.data.success === true || result.data.success === 'true');
+              if (success) {
+                bookForm.reset();
+                showFormDone(DONE_OK);
+                btn.textContent = 'Request sent';
+              } else {
+                showFormDone(DONE_ERR);
+                btn.disabled = false;
+                btn.textContent = btnText;
+              }
+            }).catch(function () {
+              showFormDone(DONE_ERR);
+              btn.disabled = false;
+              btn.textContent = btnText;
+            });
           });
         }
 
