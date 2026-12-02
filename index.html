@@ -1336,7 +1336,7 @@
             <a class="btn btn-white" href="#book-call">Book a call</a>
             <a class="btn btn-line" href="tel:+14352159704">Call (435) 215-9704</a>
           </div>
-          <p class="fineprint">Rather just email first? <a href="mailto:carsondrawe23@gmail.com">carsondrawe23@gmail.com</a>. No worries if it&rsquo;s not a fit, always happy to just connect.</p>
+          <p class="fineprint">Rather just email first? <a href="#" data-mailto>Email me directly</a>. No worries if it&rsquo;s not a fit, always happy to just connect.</p>
         </div>
       </div>
     </main>
@@ -1448,7 +1448,7 @@
       <section class="block" style="padding-top:24px;">
         <div class="wrap">
           <div class="bookform-wrap">
-            <form class="bookform" id="book-form" method="post" action="https://formsubmit.co/carsondrawe23@gmail.com">
+            <form class="bookform" id="book-form" method="post" action="https://formsubmit.co/5d8570b0d8ae5abbdb0058a26b7b199e">
               <!-- FormSubmit (formsubmit.co) emails each submission to Carson.
                    _next is the no-JavaScript fallback return address; with
                    JavaScript on, the submit handler below sends via AJAX and
@@ -1509,7 +1509,7 @@
         <span class="wm">LEVER</span>
         <span>Automation consulting, St. George, Utah</span>
         <span>
-          <a href="mailto:carsondrawe23@gmail.com">carsondrawe23@gmail.com</a> &middot;
+          <a href="#" data-mailto>Email</a> &middot;
           <a href="tel:+14352159704">(435) 215-9704</a>
         </span>
       </div>
@@ -1517,6 +1517,14 @@
 
     <script>
       (function () {
+        // Direct-email links: the address is assembled here at
+        // runtime so the literal address never appears in the
+        // page source for harvesters to scrape.
+        var mailAddr = ['carsondrawe23', 'gmail.com'].join('@');
+        var mailLinks = document.querySelectorAll('[data-mailto]');
+        for (var i = 0; i < mailLinks.length; i++) {
+          mailLinks[i].setAttribute('href', 'mailto:' + mailAddr);
+        }
         var bar = document.getElementById('topbar');
         function onScroll() {
           if (window.scrollY > 8) bar.classList.add('scrolled');
@@ -1606,7 +1614,7 @@
           formDone.hidden = false;
         }
         var DONE_OK = '<strong>Thanks, I&rsquo;ve got it.</strong> Your details are on their way to me and I&rsquo;ll get back to you shortly to set up a time.';
-        var DONE_ERR = '<strong>Hmm, that didn&rsquo;t go through.</strong> Please try once more, or email me directly at <a href="mailto:carsondrawe23@gmail.com">carsondrawe23@gmail.com</a> and I&rsquo;ll pick it up from there.';
+        var DONE_ERR = '<strong>Hmm, that didn&rsquo;t go through.</strong> Please try once more, or <a href="mailto:' + mailAddr + '">email me directly</a> and I&rsquo;ll pick it up from there.';
         // Return visit from the no-JavaScript redirect: show the
         // confirmation and tidy the URL back to plain #book-call.
         if (/[?&]booked=1(&|$)/.test(window.location.search)) {
@@ -1644,7 +1652,7 @@
             var btnText = btn.textContent;
             btn.disabled = true;
             btn.textContent = 'Sending…';
-            fetch('https://formsubmit.co/ajax/carsondrawe23@gmail.com', {
+            fetch('https://formsubmit.co/ajax/5d8570b0d8ae5abbdb0058a26b7b199e', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
