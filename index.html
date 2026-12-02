@@ -1336,7 +1336,7 @@
           <p>Support, orders, or the data that moves between them. That&rsquo;s exactly the kind of thing I like digging into.</p>
           <div class="book-ctas">
             <a class="btn btn-white" href="#book-call">Book a call</a>
-            <a class="btn btn-line" href="tel:+14352159704">Call (435) 215-9704</a>
+            <a class="btn btn-line" href="#" data-call>Call</a>
           </div>
           <p class="fineprint">Rather just email first? <a href="#" data-mailto>Email me directly</a>. No worries if it&rsquo;s not a fit, always happy to just connect.</p>
         </div>
@@ -1512,7 +1512,7 @@
         <span>Automation consulting, St. George, Utah</span>
         <span>
           <a href="#" data-mailto>Email</a> &middot;
-          <a href="tel:+14352159704">(435) 215-9704</a>
+          <a href="#" data-call>Call</a>
         </span>
       </div>
     </footer>
@@ -1526,6 +1526,13 @@
         var mailLinks = document.querySelectorAll('[data-mailto]');
         for (var i = 0; i < mailLinks.length; i++) {
           mailLinks[i].setAttribute('href', 'mailto:' + mailAddr);
+        }
+        // Call links: the number is assembled here at runtime
+        // so it never appears in the page source for scrapers.
+        var phoneNum = ['+','1','4','3','5','2','1','5','9','7','0','4'].join('');
+        var callLinks = document.querySelectorAll('[data-call]');
+        for (var j = 0; j < callLinks.length; j++) {
+          callLinks[j].setAttribute('href', 'tel:' + phoneNum);
         }
         var bar = document.getElementById('topbar');
         function onScroll() {
