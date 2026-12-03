@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="lever is an automation consultancy in St. George, Utah specializing in rebuilding support teams into customer experience teams with AI in Intercom, and connecting systems so marketplace orders and data move on their own. Book a call." />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <meta name="description" content="Lever is an automation consultancy specializing in rebuilding support teams into customer experience teams with AI in Intercom, and connecting systems so marketplace orders and data move on their own. Book a call." />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <title>Lever | Support teams transformed, systems connected</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,7 @@
         --maxw: 1160px;
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; background: #060607; }
+      html { scroll-behavior: smooth; scroll-padding-top: 80px; background: #060607; }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
       }
@@ -143,6 +143,19 @@
         font-size: 14.5px; font-weight: 500; color: var(--muted); text-decoration: none;
       }
       .nav a.navlink:hover { color: var(--ink); }
+      .nav a.navlink { position: relative; }
+      .nav a.navlink::after {
+        content: ""; position: absolute; left: 13px; right: 13px; bottom: 7px;
+        height: 1px; background: var(--orange);
+        transform: scaleX(0); transform-origin: left;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .nav a.navlink::after { transition: transform .18s ease; }
+      }
+      .nav a.navlink:hover::after,
+      .nav a.navlink:focus-visible::after,
+      .nav a.navlink.is-current::after { transform: scaleX(1); }
+      .nav a.navlink.is-current { color: var(--ink); }
       .nav .btn { min-height: 42px; padding: 9px 20px; margin-left: 12px; font-size: 14.5px; }
       @media (max-width: 820px) {
         .nav a.navlink { display: none; }
@@ -159,31 +172,81 @@
         transition: transform .2s ease, opacity .2s ease;
       }
       .nav-toggle:focus-visible { outline: 1px solid var(--orange); outline-offset: 3px; }
+      .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
       body.book-light .nav-toggle span { background: #0a0a0b; }
       @media (max-width: 820px) {
         .nav-toggle { display: inline-flex; }
       }
+      /* Mobile menu: full-width panel under the bar, one row per
+         item with generous tap targets. Opens with a short fade
+         and settle; the script toggles .is-open and the hidden
+         attribute so the no-JavaScript fallback still works. */
       .mobile-menu {
-        position: absolute; top: calc(100% + 8px); right: clamp(28px, 5.5vw, 64px);
-        min-width: 210px; padding: 8px; z-index: 55;
-        background: rgba(10, 10, 12, 0.96);
-        border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px;
+        position: absolute; top: 100%; left: 0; right: 0; z-index: 55;
+        padding: 8px clamp(28px, 5.5vw, 64px) 18px;
+        background: #0a0a0c;
+        border-bottom: 1px solid var(--line-strong);
         backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.40);
         display: flex; flex-direction: column;
+        opacity: 0; transform: translateY(-6px);
+        visibility: hidden; pointer-events: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .mobile-menu { transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+        .mobile-menu.is-open { transition: opacity .2s ease, transform .2s ease, visibility 0s; }
+      }
+      .mobile-menu.is-open {
+        opacity: 1; transform: none;
+        visibility: visible; pointer-events: auto;
       }
       .mobile-menu a {
-        display: flex; align-items: center; min-height: 44px; padding: 10px 14px;
-        font-size: 15px; font-weight: 500; color: #f4f4f1; text-decoration: none; border-radius: 6px;
+        position: relative;
+        display: flex; align-items: center;
+        min-height: 52px; padding: 12px 16px 12px 20px;
+        font-size: 16px; font-weight: 500; color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
       }
-      .mobile-menu a:hover { background: rgba(255, 255, 255, 0.07); }
+      .mobile-menu a::before {
+        content: ""; position: absolute; left: 0; top: 50%;
+        width: 3px; height: 0; background: var(--orange);
+        transform: translateY(-50%);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .mobile-menu a::before { transition: height .18s ease; }
+      }
+      .mobile-menu a:hover,
+      .mobile-menu a:active { background: rgba(255, 255, 255, 0.04); color: #ffffff; }
+      .mobile-menu a:hover::before,
+      .mobile-menu a:active::before,
+      .mobile-menu a:focus-visible::before,
+      .mobile-menu a.is-current::before { height: 24px; }
+      .mobile-menu a.is-current { color: #ffffff; }
+      .mobile-menu a:focus-visible { outline: 1px solid var(--orange); outline-offset: -1px; }
+      .mobile-menu a.menu-cta {
+        margin-top: 14px; justify-content: center;
+        min-height: 52px; padding: 12px 20px;
+        background: var(--ink); color: #0a0a0b;
+        font-weight: 600; border-bottom: none; border-radius: 3px;
+      }
+      .mobile-menu a.menu-cta::before { display: none; }
+      .mobile-menu a.menu-cta:hover,
+      .mobile-menu a.menu-cta:active { background: #ffffff; color: #0a0a0b; }
       body.book-light .mobile-menu {
-        background: rgba(250, 240, 232, 0.97);
-        border-color: rgba(0, 0, 0, 0.12);
-        box-shadow: 0 18px 40px rgba(60, 30, 10, 0.18);
+        background: #f9eee3;
+        border-bottom-color: rgba(0, 0, 0, 0.12);
+        box-shadow: 0 24px 48px rgba(60, 30, 10, 0.18);
       }
-      body.book-light .mobile-menu a { color: #0a0a0b; }
-      body.book-light .mobile-menu a:hover { background: rgba(0, 0, 0, 0.05); }
+      body.book-light .mobile-menu a { color: #0a0a0b; border-bottom-color: rgba(0, 0, 0, 0.10); }
+      body.book-light .mobile-menu a:hover,
+      body.book-light .mobile-menu a:active { background: rgba(0, 0, 0, 0.05); color: #0a0a0b; }
+      body.book-light .mobile-menu a.is-current { color: #0a0a0b; }
+      body.book-light .mobile-menu a.menu-cta { background: #0a0a0b; color: #f4f4f1; }
+      body.book-light .mobile-menu a.menu-cta:hover,
+      body.book-light .mobile-menu a.menu-cta:active { background: #000000; color: #f4f4f1; }
 
       .hero { padding: 96px 0 104px; }
       @media (max-width: 640px) { .hero { padding: 60px 0 68px; } }
@@ -197,6 +260,126 @@
       .hero-grid {
         display: grid; grid-template-columns: 1fr; gap: 0; align-items: center;
         max-width: 980px;
+      }
+      /* Home hero: copy with the pinwheel headline on the left,
+         the blog live feed card on the right. The case study and
+         book heroes keep the single column above. */
+      #view-home .hero-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: clamp(40px, 5vw, 64px);
+        max-width: var(--maxw);
+      }
+      @media (max-width: 820px) {
+        #view-home .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      }
+      .hero h1 .dot { color: var(--orange); }
+      /* Home hero headline: the pinwheel sits where the static
+         headline was, sized as the headline. The sr-only h1
+         carries the positioning line for search and screen
+         readers. */
+      #view-home .hero-copy .pinwheel {
+        /* Longhands only: the shorthand would override the
+           mobile full-bleed side margins below. */
+        margin-top: 2px; margin-bottom: 26px;
+        font-weight: 600; letter-spacing: -0.022em; color: var(--ink);
+      }
+      /* Default size so the first phrase still reads well with
+         JavaScript off; the script sets exact sizes inline. */
+      #view-home .hero-copy .spoke-text { font-size: 30px; }
+      /* Slim proof line under the CTAs, carrying the case-study
+         numbers the old Outcomes panel held. */
+      .hero-proofline {
+        margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line);
+        max-width: 36em;
+      }
+      .hero-proofline p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+      .hero-proofline strong { color: var(--soft); font-weight: 600; }
+      .hero-proofline a {
+        display: inline-flex; align-items: center; gap: 6px;
+        margin-top: 8px; min-height: 32px;
+        font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none;
+      }
+      .hero-proofline a span { color: var(--orange); font-weight: 400; }
+      .hero-proofline a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+      /* Blog live feed: the right-hand card cycles the blog
+         posts like a feed. Slides stack in one grid cell so the
+         card holds the height of the tallest slide. The feed
+         carries every post regardless of publish date (slides
+         show no dates; the blog listing keeps its own date
+         gate); the script removes excluded slugs before first
+         paint. */
+      .blog-feed {
+        border: 1px solid var(--line-strong);
+        background: rgba(10, 10, 12, 0.55);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+        display: flex; flex-direction: column;
+      }
+      .feed-stage { display: grid; flex: 1; padding: 22px 26px 4px; }
+      .feed-slide {
+        grid-area: 1 / 1;
+        opacity: 0; visibility: hidden;
+        display: flex; flex-direction: column;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .feed-slide { transition: opacity 0.55s ease, visibility 0s linear 0.55s; }
+        .feed-slide.is-active { transition: opacity 0.55s ease; }
+      }
+      .feed-slide.is-active { opacity: 1; visibility: visible; }
+      .feed-thumb-link { display: block; margin: 0 0 14px; }
+      .feed-thumb {
+        display: block; width: 100%; height: 148px; object-fit: cover; object-position: center;
+        border: 1px solid var(--line-strong);
+      }
+      .feed-title {
+        margin: 0 0 10px;
+        font-size: 23px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em;
+      }
+      .feed-title a { color: var(--ink); text-decoration: none; }
+      .feed-title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+      .feed-excerpt { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
+      .feed-read {
+        display: inline-flex; align-items: center; gap: 6px;
+        margin-top: auto; padding-top: 16px; min-height: 36px;
+        font-size: 15.5px; font-weight: 600; color: var(--ink); text-decoration: none;
+      }
+      .feed-read span { color: var(--orange); font-weight: 400; }
+      .feed-read:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+      .feed-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 14px 26px 18px;
+      }
+      .feed-dots { display: flex; gap: 4px; }
+      .feed-dot {
+        width: 26px; height: 26px; padding: 0;
+        display: grid; place-items: center;
+        background: none; border: 0; cursor: pointer;
+      }
+      .feed-dot::before {
+        content: ""; width: 7px; height: 7px; border-radius: 50%;
+        background: var(--line-strong);
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+      .feed-dot:hover::before { background: var(--muted); }
+      .feed-dot.is-active::before { background: var(--orange); transform: scale(1.25); }
+      .feed-dot:focus-visible { outline: 1px solid var(--orange); outline-offset: 2px; }
+      .feed-count {
+        margin: 0;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--faint);
+        letter-spacing: 0.08em;
+      }
+      .feed-progress { height: 2px; background: var(--line); }
+      .feed-progress-fill { height: 100%; width: 0; background: var(--orange); }
+      @media (prefers-reduced-motion: no-preference) {
+        .feed-progress-fill.is-running { animation: feed-progress 5s linear forwards; }
+        .feed-progress-fill.is-paused { animation-play-state: paused; }
+        @keyframes feed-progress { from { width: 0; } to { width: 100%; } }
+      }
+      @media (max-width: 640px) {
+        .blog-feed { margin: 0 -10px; }
+        .feed-stage { padding: 18px 22px 4px; }
+        .feed-foot { padding: 12px 22px 16px; }
+        .feed-title { font-size: 21px; }
+        #view-home .hero-ctas { flex-direction: column; align-items: stretch; }
       }
       .kicker {
         display: flex; align-items: center; gap: 14px;
@@ -235,11 +418,6 @@
          visible arm: as large as it can be while its whole
          length fits between the hub and the right edge of the
          frame, on one line. */
-      .hero h1.typed {
-        max-width: 100%;
-        margin: 0;
-        line-height: 1.08;
-      }
       .pinwheel {
         --hubx: 52px;
         display: block; position: relative;
@@ -311,23 +489,7 @@
       .hero .lede { margin: 0 0 36px; font-size: 18.5px; line-height: 1.65; color: var(--soft); max-width: 36em; font-weight: 400; }
       .hero .lede strong { color: var(--ink); font-weight: 600; }
       .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-      .hero-ctas-top { margin-bottom: 32px; }
       .hero-note { margin: 20px 0 0; font-size: 14.5px; color: var(--faint); max-width: 32em; }
-      .blog-teaser {
-        margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line);
-        max-width: 36em;
-      }
-      .blog-teaser .blog-teaser-tag {
-        margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em;
-        text-transform: uppercase; color: var(--faint);
-      }
-      .blog-teaser p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
-      .blog-teaser a {
-        display: inline-flex; align-items: center; gap: 6px;
-        font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap;
-      }
-      .blog-teaser a span { color: var(--orange); font-weight: 400; }
-      .blog-teaser a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
 
       /* Vision sections: the two stories that replace My expertise */
       .vision-body { max-width: 44em; }
@@ -448,8 +610,6 @@
       section.block { padding: 112px 0; }
       section.block.alt { background: rgba(10, 10, 12, 0.62); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       @media (max-width: 640px) { section.block { padding: 72px 0; } }
-      section.block#what { padding: 136px 0 24px; }
-      @media (max-width: 640px) { section.block#what { padding: 96px 0 20px; } }
       .sec-head { max-width: 46em; margin-bottom: 52px; }
       .sec-tag {
         display: flex; align-items: center; gap: 14px;
@@ -587,22 +747,27 @@
          a small "Show more" label sits on each card, and tapping
          the card toggles the .expanded state instead. */
       .card-show-more {
-        display: none;
-        align-items: center; gap: 8px;
-        margin-top: 22px;
+        display: flex;
+        align-items: center; justify-content: space-between; gap: 8px;
+        margin-top: 22px; padding-top: 16px;
+        border-top: 1px solid var(--line);
         font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 500;
         letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
       }
+      .expertise-card:hover .card-show-more,
+      .skill:hover .card-show-more { color: var(--ink); }
+      .skill .card-show-more { border-top-color: rgba(0, 0, 0, 0.12); }
       .card-show-more-icon {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 20px; height: 20px;
+        width: 22px; height: 22px; flex: 0 0 auto;
         border: 1px solid var(--line-strong); border-radius: 999px;
-        font-size: 14px; line-height: 1; color: var(--orange);
+        color: var(--orange);
       }
+      .card-show-more-icon svg { width: 11px; height: 11px; display: block; }
       @media (prefers-reduced-motion: no-preference) {
         .card-show-more-icon { transition: transform .3s ease; }
       }
-      .expanded .card-show-more-icon { transform: rotate(45deg); }
+      .expanded .card-show-more-icon { transform: rotate(180deg); }
       @media (hover: hover) and (pointer: fine) {
         .expertise-card:hover .card-more {
           grid-template-rows: 1fr; opacity: 1; visibility: visible;
@@ -612,28 +777,6 @@
         }
         .expertise-card:hover .card-expand-icon { transform: rotate(45deg); color: var(--ink); border-color: rgba(255,255,255,0.42); }
       }
-      @media (hover: none), (pointer: coarse), (max-width: 820px) {
-        .card-show-more { display: inline-flex; }
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        #what .reveal {
-          opacity: 0; transform: translateY(12px);
-          transition: opacity .85s ease, transform .85s ease;
-          animation: what-reveal .9s ease 1.6s forwards;
-        }
-        #what .reveal-card {
-          opacity: 0; transform: translateY(16px);
-          transition: opacity .85s ease, transform .85s ease;
-          animation: what-reveal .9s ease 1.6s forwards;
-        }
-        #what.inview .reveal,
-        #what.inview .reveal-card { opacity: 1; transform: none; }
-        #what.inview .expertise-card.reveal-card:hover,
-        #what.inview .expertise-card.reveal-card.expanded { transform: translateY(-4px); }
-        #what.inview .reveal-card:nth-child(2) { transition-delay: .1s; }
-        @keyframes what-reveal { to { opacity: 1; transform: none; } }
-      }
-
       .under { margin-top: 80px; position: relative; z-index: 4; transform: translateY(72px); }
       @media (max-width: 640px) { .under { transform: translateY(56px); } }
       .under h3 {
@@ -1054,30 +1197,64 @@
       .foot-in a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; color: var(--muted); text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
       .foot-in a:hover { color: var(--ink); }
     </style>
+    <noscript>
+      <style>
+        /* No-JavaScript fallback: script normally unhides the case
+           study and book-a-call views, so show them stacked here.
+           The book form still posts to FormSubmit and returns via
+           its _next field. */
+        #view-case[hidden], #view-book[hidden] { display: block !important; }
+        .sticky-book { display: none !important; }
+        /* Card detail panels open by script or hover; show them
+           outright so nothing is trapped behind a tap. */
+        .card-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+        .card-show-more { display: none !important; }
+        .light-flip .skill, .light-flip .sec-head { opacity: 1; transform: none; animation: none; }
+        @media (max-width: 820px) {
+          /* The hamburger button needs script; show its links as a
+             plain static row under the bar instead. The taller
+             header gets a matching scroll offset. */
+          html { scroll-padding-top: 176px; }
+          .nav-toggle { display: none !important; }
+          #mobileMenu[hidden] {
+            display: flex !important; position: static;
+            flex-direction: row; flex-wrap: wrap; gap: 2px;
+            min-width: 0; margin: 0; padding: 4px 20px 10px;
+            border: none; border-radius: 0; box-shadow: none;
+            background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+            opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+          }
+          #mobileMenu a { min-height: 40px; padding: 8px 12px; border-bottom: none; font-size: 15px; }
+          #mobileMenu a::before { display: none; }
+          #mobileMenu a.menu-cta { margin-top: 0; min-height: 40px; padding: 8px 16px; }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <header class="topbar" id="topbar">
       <div class="wrap topbar-in">
-        <a class="brand" href="#top" aria-label="LEVER home">
+        <a class="brand" href="#top" aria-label="Lever home">
           <img src="assets/logo-plus.webp" alt="" width="301" height="284" />
-          <span class="wm">LEVER</span>
+          <span class="wm">Lever</span>
         </a>
         <nav class="nav" aria-label="Site">
-          <a class="navlink" href="#transform-support">What I do</a>
-          <a class="navlink" href="#skills">Skills</a>
-          <a class="navlink" href="#case-study">Case study</a>
-          <a class="navlink" href="#approach">My approach</a>
+          <a class="navlink" href="#transform-support">Solutions</a>
+          <a class="navlink" href="#approach">Process</a>
           <a class="navlink" href="blog/">Blog</a>
+          <a class="navlink" href="#case-study">Case study</a>
           <a class="btn btn-white" href="#book-call">Book a call</a>
           <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
             <span></span><span></span><span></span>
           </button>
         </nav>
       </div>
-      <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Site menu" hidden>
+        <a href="#transform-support">Solutions</a>
+        <a href="#approach">Process</a>
         <a href="blog/">Blog</a>
         <a href="#case-study">Case study</a>
-        <a href="#book-call">Book a call</a>
+        <a class="menu-cta" href="#book-call">Book a call</a>
       </div>
     </header>
 
@@ -1086,20 +1263,173 @@
     <main id="top">
       <div class="hero mesh">
         <div class="wrap hero-grid">
-          <div>
-            <h1 class="typed"><span class="sr-only">Buy back your time. Transform your support team. Less repetitive tasks = less burnout. Less turnover.</span><span class="pinwheel" id="pinwheel" aria-hidden="true"><span class="wheel" id="wheel"><span class="spoke" data-spoke="0"><span class="spoke-text"><span class="spoke-line">Buy back your time.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="1"><span class="spoke-text"><span class="spoke-line">Transform your support team.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="2"><span class="spoke-text"><span class="spoke-line">Less repetitive tasks = less burnout.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="3"><span class="spoke-text"><span class="spoke-line">Less turnover.</span><span class="type-caret"></span></span></span><img class="wheel-hub" id="wheel-hub" src="assets/logo-plus.webp" alt="" width="253" height="260" /></span></span></h1>
-            <div class="hero-ctas hero-ctas-top">
-              <a class="btn btn-white" href="#book-call" id="hero-book-btn">Book a call</a>
-            </div>
-            <p class="lede">I help small to medium-sized businesses transform their customer support teams first. I lead with Fin in Intercom to take the repeat questions off your people, then I clean up the process around it, fix the tech stack where it needs it, and automate the work that wears people down. I do the same kind of cleanup for sales ops when orders and data still move by hand. What you get is a team that stays longer, because the high burnout tasks that make people quit are gone, and customers still get a good experience.</p>
+          <div class="hero-copy">
+            <p class="kicker">Automation consulting</p>
+            <h1 class="sr-only">Support teams that stay. Systems that connect.</h1>
+            <p class="sr-only">Buy back your time. Transform your support team. Less repetitive tasks = less burnout. Less turnover.</p>
+            <div class="pinwheel" id="pinwheel" aria-hidden="true"><span class="wheel" id="wheel"><span class="spoke" data-spoke="0"><span class="spoke-text"><span class="spoke-line">Buy back your time.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="1"><span class="spoke-text"><span class="spoke-line">Transform your support team.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="2"><span class="spoke-text"><span class="spoke-line">Less repetitive tasks = less burnout.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="3"><span class="spoke-text"><span class="spoke-line">Less turnover.</span><span class="type-caret"></span></span></span><img class="wheel-hub" id="wheel-hub" src="assets/logo-plus.webp" alt="" width="253" height="260" /></span></div>
+            <p class="lede"><em>Lever</em> makes customer experience and internal experience seamless, relevant, and connected. AI resolves the support volume so the experience stays consistent as you scale. Connected systems stop the retyping, and teams and roles are built for how support works now.</p>
             <div class="hero-ctas">
+              <a class="btn btn-white" href="#book-call" id="hero-book-btn">Book a call</a>
               <a class="btn btn-orange-line" href="#case-study">View case study</a>
             </div>
-            <div class="blog-teaser">
-              <p class="blog-teaser-tag">From the blog</p>
-              <p>Discover insider tips, research findings, and real experience to help you decide what to automate. <a href="blog/">Read the notes <span aria-hidden="true">&rarr;</span></a></p>
+            <div class="hero-proofline">
+              <p>From the case study: <strong>about 60% of inquiries resolved by AI</strong>, chat resolution near 50% from a handful of core articles.</p>
+              <a href="#case-study">Read the case study <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
+          <div class="blog-feed" id="blog-feed" role="region" aria-roledescription="carousel" aria-label="Latest from the blog">
+            <div class="feed-stage" id="feed-stage">
+              <article class="feed-slide is-active" data-slug="what-ai-is-actually-worth-in-support" data-date="2026-11-29" role="group" aria-roledescription="slide" aria-label="What AI is actually worth in support">
+                <a class="feed-thumb-link" href="blog/what-ai-is-actually-worth-in-support.html" aria-hidden="true" tabindex="-1"><img class="feed-thumb" src="assets/lever-infographic-1-v2.webp" alt="Bar chart: all agents resolved 14 percent more issues per hour with AI help; newest agents improved 35 percent." loading="lazy" /></a>
+                <h2 class="feed-title"><a href="blog/what-ai-is-actually-worth-in-support.html">What AI is actually worth in support</a></h2>
+                <p class="feed-excerpt">Researchers followed 5,172 customer support agents after they got an AI assistant. On average they resolved 14% more...</p>
+                <a class="feed-read" href="blog/what-ai-is-actually-worth-in-support.html">Read more <span aria-hidden="true">&rarr;</span></a>
+              </article>
+              <article class="feed-slide" data-slug="why-customers-still-hate-most-of-it" data-date="2026-12-02" role="group" aria-roledescription="slide" aria-label="Why do customers hate AI agents">
+                <a class="feed-thumb-link" href="blog/why-customers-still-hate-most-of-it.html" aria-hidden="true" tabindex="-1"><img class="feed-thumb" src="assets/lever-infographic-2-v3-dark.webp" alt="Chart titled Customer Trust Across Conversation: trust stays high, drops sharply at a breakdown, stays low, then recovers partway after a successful task." loading="lazy" /></a>
+                <h2 class="feed-title"><a href="blog/why-customers-still-hate-most-of-it.html">Why do customers hate AI agents</a></h2>
+                <p class="feed-excerpt">Most AI support fails for a reason that has nothing to do with how smart the bot is. Trust did not fall based on how...</p>
+                <a class="feed-read" href="blog/why-customers-still-hate-most-of-it.html">Read more <span aria-hidden="true">&rarr;</span></a>
+              </article>
+              <article class="feed-slide" data-slug="what-to-build-instead" data-date="2026-12-05" role="group" aria-roledescription="slide" aria-label="What to build instead">
+                <a class="feed-thumb-link" href="blog/what-to-build-instead.html" aria-hidden="true" tabindex="-1"><img class="feed-thumb" src="assets/lever-infographic-3-v2.webp" alt="Diagram: an AI agent connected to orders, inventory, CRM and billing can pull tracking, start a warranty replacement and process a refund inside the conversation." loading="lazy" /></a>
+                <h2 class="feed-title"><a href="blog/what-to-build-instead.html">What to build instead</a></h2>
+                <p class="feed-excerpt">Here is what matters most in a support agent, human or AI. Can it actually do the thing. Pull the tracking, start the...</p>
+                <a class="feed-read" href="blog/what-to-build-instead.html">Read more <span aria-hidden="true">&rarr;</span></a>
+              </article>
+              <article class="feed-slide" data-slug="the-turnover-problem" data-date="2026-12-08" role="group" aria-roledescription="slide" aria-label="The turnover problem">
+                <a class="feed-thumb-link" href="blog/the-turnover-problem.html" aria-hidden="true" tabindex="-1"><img class="feed-thumb" src="assets/lever-infographic-4-v2.webp" alt="Bar chart: annual turnover is about 30 percent for customer support reps and about 20 percent each for order entry and sales support." loading="lazy" /></a>
+                <h2 class="feed-title"><a href="blog/the-turnover-problem.html">The turnover problem</a></h2>
+                <p class="feed-excerpt">About 30 percent of customer support reps leave every year. Every one of them took months to train, and when they...</p>
+                <a class="feed-read" href="blog/the-turnover-problem.html">Read more <span aria-hidden="true">&rarr;</span></a>
+              </article>
+              <article class="feed-slide" data-slug="the-first-ten-seconds" data-date="2026-12-11" role="group" aria-roledescription="slide" aria-label="The first ten seconds">
+                <a class="feed-thumb-link" href="blog/the-first-ten-seconds.html" aria-hidden="true" tabindex="-1"><img class="feed-thumb" src="assets/lever-infographic-7-v2.webp" alt="Three panels comparing voice agent introductions: too long makes callers impatient, too short gets one-word answers, and a brief intro with one specific question works." loading="lazy" /></a>
+                <h2 class="feed-title"><a href="blog/the-first-ten-seconds.html">The first ten seconds</a></h2>
+                <p class="feed-excerpt">The first ten seconds of an AI voice call decide whether it resolves or escalates. The version that worked was a...</p>
+                <a class="feed-read" href="blog/the-first-ten-seconds.html">Read more <span aria-hidden="true">&rarr;</span></a>
+              </article>
+              <article class="feed-slide" data-slug="boil-the-ocean" data-date="2026-12-14" role="group" aria-roledescription="slide" aria-label="Boil the ocean">
+                <a class="feed-thumb-link" href="blog/boil-the-ocean.html" aria-hidden="true" tabindex="-1"><img class="feed-thumb" src="assets/lever-infographic-8-v5.webp" alt="Text card reading: &quot;I felt like I had to boil the ocean.&quot; &quot;The answer was a lot less overwhelming.&quot;" loading="lazy" /></a>
+                <h2 class="feed-title"><a href="blog/boil-the-ocean.html">Boil the ocean</a></h2>
+                <p class="feed-excerpt">I felt like I had to boil the ocean. But the answer was staring me in the face. 70% of our support contacts came from...</p>
+                <a class="feed-read" href="blog/boil-the-ocean.html">Read more <span aria-hidden="true">&rarr;</span></a>
+              </article>
+            </div>
+            <div class="feed-foot">
+              <div class="feed-dots" id="feed-dots"></div>
+              <p class="feed-count" id="feed-count" aria-hidden="true"></p>
+            </div>
+            <div class="feed-progress" aria-hidden="true"><div class="feed-progress-fill" id="feed-progress-fill"></div></div>
+          </div>
+          <script>
+            /* Blog live feed: cycle the blog posts in the hero
+               card. The Post 1 performance chart is pinned as
+               the lead slide so the first visual a visitor sees
+               is an infographic, not a text card (Carson,
+               Dec 2); the remaining posts follow newest first.
+               Unlike the blog listing, the feed carries every
+               post regardless of its publish date (the slides
+               show no dates), except slugs on the exclusion
+               list below. Excluded slides are removed before
+               first paint. Auto-advance pauses on hover and
+               focus, and never runs under reduced motion. */
+            (function () {
+              var feed = document.getElementById('blog-feed');
+              var stage = document.getElementById('feed-stage');
+              if (!feed || !stage) return;
+              /* Slugs kept out of the hero feed. "Why do customers
+                 hate AI agents" stays on the blog listing and its
+                 article page, but "hate" next to "AI agents" is too
+                 strong for the hero (Carson, Dec 2). New posts join
+                 the feed by default: add a slide with its slug and
+                 date and it cycles with the rest. */
+              var FEED_EXCLUDE = ['why-customers-still-hate-most-of-it'];
+              /* Slug pinned as the lead slide: the 14%/35%
+                 performance chart (Post 1), so the hero opens
+                 on an infographic. Everything else sorts
+                 newest first behind it. */
+              var FEED_LEAD = 'what-ai-is-actually-worth-in-support';
+              var all = Array.prototype.slice.call(stage.querySelectorAll('.feed-slide'));
+              var slides = [];
+              all.forEach(function (s) {
+                if (FEED_EXCLUDE.indexOf(s.getAttribute('data-slug')) !== -1) { s.parentNode.removeChild(s); }
+                else { slides.push(s); }
+              });
+              if (!slides.length) { feed.hidden = true; return; }
+              slides.sort(function (a, b) {
+                if (a.getAttribute('data-slug') === FEED_LEAD) return -1;
+                if (b.getAttribute('data-slug') === FEED_LEAD) return 1;
+                return a.getAttribute('data-date') < b.getAttribute('data-date') ? 1 : -1;
+              });
+              var dotsWrap = document.getElementById('feed-dots');
+              var count = document.getElementById('feed-count');
+              var fill = document.getElementById('feed-progress-fill');
+              var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              var cur = 0, timer = null, paused = false;
+              if (slides.length < 2) {
+                feed.querySelector('.feed-foot').hidden = true;
+                feed.querySelector('.feed-progress').hidden = true;
+              }
+              var dots = slides.map(function (s, i) {
+                var d = document.createElement('button');
+                d.type = 'button';
+                d.className = 'feed-dot';
+                d.setAttribute('aria-label', 'Show post: ' + s.querySelector('.feed-title').textContent);
+                d.addEventListener('click', function () { go(i); restart(); });
+                dotsWrap.appendChild(d);
+                return d;
+              });
+              function go(i) {
+                cur = (i + slides.length) % slides.length;
+                slides.forEach(function (s, j) {
+                  s.classList.toggle('is-active', j === cur);
+                  if (j === cur) { s.removeAttribute('aria-hidden'); }
+                  else { s.setAttribute('aria-hidden', 'true'); }
+                });
+                dots.forEach(function (d, j) {
+                  d.classList.toggle('is-active', j === cur);
+                  if (j === cur) { d.setAttribute('aria-current', 'true'); }
+                  else { d.removeAttribute('aria-current'); }
+                });
+                count.textContent = (cur + 1) + ' / ' + slides.length;
+              }
+              function startProgress() {
+                if (reduce || slides.length < 2) return;
+                fill.classList.remove('is-running', 'is-paused');
+                void fill.offsetWidth;
+                fill.classList.add('is-running');
+              }
+              function tick() { go(cur + 1); startProgress(); }
+              function start() {
+                if (reduce || slides.length < 2 || paused) return;
+                stop();
+                timer = setInterval(tick, 5000);
+                startProgress();
+              }
+              function stop() { if (timer) { clearInterval(timer); timer = null; } }
+              function restart() { stop(); start(); }
+              feed.addEventListener('mouseenter', function () {
+                paused = true; stop(); fill.classList.add('is-paused');
+              });
+              feed.addEventListener('mouseleave', function () {
+                paused = false; start();
+              });
+              feed.addEventListener('focusin', function () {
+                paused = true; stop(); fill.classList.add('is-paused');
+              });
+              feed.addEventListener('focusout', function (e) {
+                if (!feed.contains(e.relatedTarget)) { paused = false; start(); }
+              });
+              document.addEventListener('visibilitychange', function () {
+                if (document.hidden) { stop(); }
+                else if (!paused) { start(); }
+              });
+              go(0);
+              start();
+            })();
+          </script>
         </div>
       </div>
 
@@ -1107,7 +1437,7 @@
       <section class="block" id="transform-support">
         <div class="wrap">
           <div class="sec-head vision-sections-head">
-            <p class="sec-tag">Support teams</p>
+            <p class="sec-tag">Solutions</p>
             <h2>Transform your support teams</h2>
           </div>
           <div class="expertise-card vision-card" data-expandable tabindex="0" role="button" aria-expanded="false">
@@ -1125,7 +1455,7 @@
                 </ul>
               </div></div>
             </div>
-            <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Show more</span><span class="card-show-more-icon">+</span></span>
+            <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
           </div>
         </div>
       </section>
@@ -1151,7 +1481,7 @@
                 </ul>
               </div></div>
             </div>
-            <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Show more</span><span class="card-show-more-icon">+</span></span>
+            <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
           </div>
         </div>
       </section>
@@ -1159,7 +1489,7 @@
       <section class="block light-flip" id="skills">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">Core skills</p>
+            <p class="sec-tag">Solutions</p>
             <h2>What changes, not just what I use</h2>
             <p>You probably don&rsquo;t need new software. I build inside what your team already uses, and I connect the tools that don&rsquo;t talk to each other. Open a card for the detail and the stack behind it.</p>
           </div>
@@ -1180,7 +1510,7 @@
                   </ul>
                 </div></div>
               </div>
-              <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Show more</span><span class="card-show-more-icon">+</span></span>
+              <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </div>
             <div class="skill" data-expandable tabindex="0" role="button" aria-expanded="false">
               <h3>Connect your systems</h3>
@@ -1198,7 +1528,7 @@
                   </ul>
                 </div></div>
               </div>
-              <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Show more</span><span class="card-show-more-icon">+</span></span>
+              <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </div>
             <div class="skill" data-expandable tabindex="0" role="button" aria-expanded="false">
               <h3>Process and Operations Audit</h3>
@@ -1215,7 +1545,7 @@
                   </ul>
                 </div></div>
               </div>
-              <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Show more</span><span class="card-show-more-icon">+</span></span>
+              <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </div>
           </div>
         </div>
@@ -1243,7 +1573,7 @@
       <section class="block alt" id="approach">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">My approach</p>
+            <p class="sec-tag">Process</p>
             <h2>How I work, start to finish</h2>
           </div>
           <div class="steps approach">
@@ -1270,7 +1600,7 @@
             <div class="step">
               <div class="n">STEP 5</div>
               <h3>Stay in touch</h3>
-              <p>I am interested in the success and wellbeing of every company I help. Stay in touch, and let&rsquo;s grab lunch if you are ever in Southern Utah.</p>
+              <p>I am interested in the success and wellbeing of every company I help. Stay in touch, and let&rsquo;s grab lunch sometime.</p>
             </div>
           </div>
           <div class="mid-cta">
@@ -1315,7 +1645,7 @@
           <div class="about-grid">
             <figure class="about-photo">
               <div class="ph-frame"><img src="assets/headshot.webp" alt="Carson Drawe smiling outdoors in a park, fall trees behind him" width="708" height="711" loading="lazy" /></div>
-              <figcaption><span class="ph-name">Carson Drawe</span>St. George, Utah</figcaption>
+              <figcaption><span class="ph-name">Carson Drawe</span></figcaption>
             </figure>
             <div class="about-copy">
               <p>I&rsquo;m Carson Drawe, founder of <em>lever</em>. My background is in customer experience leadership and operations, and the work I kept being handed was the same work I now do as a consultant: connecting systems that don&rsquo;t talk to each other, and rebuilding support operations so teams spend less time on repeat questions and more time on customers.</p>
@@ -1450,7 +1780,7 @@
       <section class="block" style="padding-top:24px;">
         <div class="wrap">
           <div class="bookform-wrap">
-            <form class="bookform" id="book-form" method="post" action="https://formsubmit.co/5d8570b0d8ae5abbdb0058a26b7b199e">
+            <form class="bookform" id="book-form" method="post" action="https://formsubmit.co/cdrawe@leverconsultingservices.com">
               <!-- FormSubmit (formsubmit.co) emails each submission to Carson.
                    _next is the no-JavaScript fallback return address; with
                    JavaScript on, the submit handler below sends via AJAX and
@@ -1508,8 +1838,8 @@
 
     <footer>
       <div class="wrap foot-in">
-        <span class="wm">LEVER</span>
-        <span>Automation consulting, St. George, Utah</span>
+        <span class="wm">Lever</span>
+        <span>Automation consulting</span>
         <span>
           <a href="#" data-mailto>Email</a> &middot;
           <a href="#" data-call>Call</a>
@@ -1520,9 +1850,11 @@
     <script>
       (function () {
         // Direct-email links: the address is assembled here at
-        // runtime so the literal address never appears in the
-        // page source for harvesters to scrape.
-        var mailAddr = ['carsondrawe23', 'gmail.com'].join('@');
+        // runtime so harvesters scraping the source do not get a
+        // ready-made mailto. (The form action carries the literal
+        // address because FormSubmit needs it for the
+        // no-JavaScript submit path.)
+        var mailAddr = ['cdrawe', 'leverconsultingservices.com'].join('@');
         var mailLinks = document.querySelectorAll('[data-mailto]');
         for (var i = 0; i < mailLinks.length; i++) {
           mailLinks[i].setAttribute('href', 'mailto:' + mailAddr);
@@ -1542,17 +1874,40 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Hamburger menu (820px and below): Blog, Case study, Book a call.
+        // Hamburger menu (820px and below): the same six items as
+        // the desktop nav. The panel fades in via .is-open; the
+        // hidden attribute still drives display so the
+        // no-JavaScript fallback keeps working.
         var navToggle = document.getElementById('navToggle');
         var mobileMenu = document.getElementById('mobileMenu');
-        function closeMenu() {
-          mobileMenu.hidden = true;
+        var menuReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var menuTimer = null;
+        var menuOpen = false;
+        function openMenu() {
+          clearTimeout(menuTimer);
+          menuOpen = true;
+          mobileMenu.hidden = false;
+          navToggle.setAttribute('aria-expanded', 'true');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              if (menuOpen) mobileMenu.classList.add('is-open');
+            });
+          });
+        }
+        function closeMenu(returnFocus) {
+          if (!menuOpen && mobileMenu.hidden) return;
+          menuOpen = false;
+          mobileMenu.classList.remove('is-open');
           navToggle.setAttribute('aria-expanded', 'false');
+          clearTimeout(menuTimer);
+          menuTimer = setTimeout(function () {
+            if (!menuOpen) mobileMenu.hidden = true;
+          }, menuReduce ? 0 : 200);
+          if (returnFocus) navToggle.focus();
         }
         function toggleMenu() {
-          var open = mobileMenu.hidden;
-          mobileMenu.hidden = !open;
-          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (menuOpen) closeMenu(false);
+          else openMenu();
         }
         navToggle.addEventListener('click', function (ev) {
           ev.stopPropagation();
@@ -1561,11 +1916,14 @@
         mobileMenu.addEventListener('click', function (ev) { ev.stopPropagation(); });
         var mmLinks = mobileMenu.querySelectorAll('a');
         for (var m = 0; m < mmLinks.length; m++) {
-          mmLinks[m].addEventListener('click', function () { closeMenu(); });
+          mmLinks[m].addEventListener('click', function () { closeMenu(false); });
         }
-        document.addEventListener('click', function () { closeMenu(); });
+        document.addEventListener('click', function () { closeMenu(false); });
         document.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape') closeMenu();
+          if (ev.key === 'Escape' && menuOpen) closeMenu(true);
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 820 && menuOpen) closeMenu(false);
         });
 
         // Three-view routing: the landing page, the dedicated case
@@ -1601,9 +1959,50 @@
             : isBook
               ? 'Book a call | Lever'
               : 'Lever | Support teams transformed, systems connected';
+          // Mark the nav item for the current hash so the menu
+          // shows where the visitor is.
+          var navAll = document.querySelectorAll('.nav a.navlink, .mobile-menu a');
+          for (var n = 0; n < navAll.length; n++) {
+            var navHash = (hash === '#skills' || hash === '#connect-systems') ? '#transform-support' : hash;
+            var isCurrent = hash.length > 1 && navAll[n].getAttribute('href') === navHash;
+            navAll[n].classList.toggle('is-current', isCurrent);
+            if (isCurrent) navAll[n].setAttribute('aria-current', 'true');
+            else navAll[n].removeAttribute('aria-current');
+          }
           if (view !== lastView) {
+            var firstRoute = lastView === null;
             lastView = view;
-            if (isCase || isBook) window.scrollTo(0, 0);
+            if (isCase || isBook) {
+              window.scrollTo(0, 0);
+            } else {
+              // Landing on the home view with an in-page anchor
+              // (from the case/book views, or a fresh load): the
+              // browser's own anchor jump already fired while the
+              // home view was hidden, so scroll once it is shown.
+              // Same-view anchor clicks keep the native jump.
+              var target = null;
+              if (hash.length > 1 && hash !== '#top') {
+                target = document.getElementById(hash.slice(1));
+                if (target && !homeView.contains(target)) target = null;
+              }
+              if (target) {
+                var anchorHash = hash;
+                var scrollToTarget = function () {
+                  if (window.location.hash === anchorHash && !homeView.hidden) {
+                    target.scrollIntoView();
+                  }
+                };
+                requestAnimationFrame(scrollToTarget);
+                // On a fresh load, fonts and images can still shift
+                // the target after the first scroll; settle it once
+                // everything has loaded.
+                if (firstRoute && document.readyState !== 'complete') {
+                  window.addEventListener('load', scrollToTarget);
+                }
+              } else {
+                window.scrollTo(0, 0);
+              }
+            }
           }
         }
         window.addEventListener('hashchange', route);
@@ -1661,7 +2060,7 @@
             var btnText = btn.textContent;
             btn.disabled = true;
             btn.textContent = 'Sending…';
-            fetch('https://formsubmit.co/ajax/5d8570b0d8ae5abbdb0058a26b7b199e', {
+            fetch('https://formsubmit.co/ajax/' + mailAddr, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -1740,7 +2139,7 @@
             var lbl = document.createElement('span');
             lbl.className = 'card-show-more';
             lbl.setAttribute('aria-hidden', 'true');
-            lbl.innerHTML = '<span class="card-show-more-text">Show more</span><span class="card-show-more-icon">+</span>';
+            lbl.innerHTML = '<span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
             card.insertBefore(lbl, panelEl);
           }
           function toggleCard() {
@@ -1751,8 +2150,16 @@
             card.classList.toggle('expanded', !expanded);
             if (panel) panel.setAttribute('aria-hidden', expanded ? 'true' : 'false');
             var labelText = card.querySelector('.card-show-more-text');
-            if (labelText) labelText.textContent = expanded ? 'Show more' : 'Show less';
+            if (labelText) labelText.textContent = expanded ? 'Learn more' : 'Show less';
           }
+          card.addEventListener('mouseenter', function () {
+            var t = card.querySelector('.card-show-more-text');
+            if (t) t.textContent = 'Show less';
+          });
+          card.addEventListener('mouseleave', function () {
+            var t = card.querySelector('.card-show-more-text');
+            if (t) t.textContent = card.getAttribute('aria-expanded') === 'true' ? 'Show less' : 'Learn more';
+          });
           card.addEventListener('click', toggleCard);
           card.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -1765,36 +2172,6 @@
           });
         });
 
-        // Subtle reveal for the My expertise section as it scrolls into view
-        var section = document.getElementById('what');
-        if (!section) return;
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) { section.classList.add('inview'); return; }
-        var done = false;
-        function revealWhat() {
-          if (done) return;
-          done = true;
-          section.classList.add('inview');
-          if (observer) observer.disconnect();
-        }
-        var observer = null;
-        if ('IntersectionObserver' in window) {
-          observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) revealWhat();
-            });
-          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-          observer.observe(section);
-        } else {
-          revealWhat();
-        }
-        // Fallback check on scroll in case the observer misses
-        function onScrollWhat() {
-          var r = section.getBoundingClientRect();
-          if (r.top < window.innerHeight * 0.92 && r.bottom > 0) revealWhat();
-        }
-        window.addEventListener('scroll', onScrollWhat, { passive: true });
-        onScrollWhat();
       })();
     </script>
     <script>
@@ -1887,13 +2264,22 @@
           var hubHalf = hub ? hub.offsetWidth / 2 : 30;
           pinwheel.style.setProperty('--hubhalf', hubHalf + 'px');
           var hubX = wheel.offsetLeft + wheel.clientWidth / 2;
-          var arm = S - hubX - hubHalf - 12 - 18;
+          // Reserve covers the 12px gap after the hub plus room
+          // for the typing caret and a margin at the frame edge,
+          // so no phrase ever touches the column edge. The 44px
+          // (up from 24) absorbs font-metric drift between the
+          // 100px measurement and the rendered size.
+          var arm = S - hubX - hubHalf - 12 - 44;
           if (arm < 30) arm = 30;
+          // The pinwheel is the headline now, in the text
+          // column, so cap the type at headline scale and the
+          // four lines stay in proportion with each other.
+          var cap = S < 620 ? 46 : 58;
           for (var i = 0; i < lines.length; i++) {
             measurer.textContent = lines[i];
             var w = measurer.offsetWidth;
             if (!w) continue;
-            var size = Math.min(64, Math.floor(1000 * arm / w) / 10);
+            var size = Math.min(cap, Math.floor(1000 * arm / w) / 10);
             texts[i].style.fontSize = size + 'px';
           }
         }
