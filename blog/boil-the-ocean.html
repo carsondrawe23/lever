@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="I felt like I had to boil the ocean. But the answer was staring me in the face. 70% of our support contacts came from the same handful of questions." />
+    <meta property="og:title" content="Boil the ocean | Lever" />
+    <meta property="og:description" content="I felt like I had to boil the ocean. But the answer was staring me in the face. 70% of our support contacts came from the same handful of questions." />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://leverconsultingservices.com/blog/boil-the-ocean.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <title>Boil the ocean | Lever</title>
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Boil the ocean", "description": "A support team does not need a huge help library. Five to ten really good articles that answer the questions behind most contacts, built from real support transcripts and aligned across the whole team, reached about 50% chat resolution on a project where the same few questions drove 70% of support contacts.", "datePublished": "2026-12-14", "author": {"@type": "Organization", "name": "Lever", "url": "https://leverconsultingservices.com"}, "publisher": {"@type": "Organization", "name": "Lever", "url": "https://leverconsultingservices.com"}, "mainEntityOfPage": "https://leverconsultingservices.com/blog/boil-the-ocean", "url": "https://leverconsultingservices.com/blog/boil-the-ocean"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many knowledge base articles does a support team actually need?", "acceptedAnswer": {"@type": "Answer", "text": "Start with 5 to 10 really good ones. In the project described here, the same handful of questions drove 70% of support contacts, so those articles are where the work pays off."}}, {"@type": "Question", "name": "What makes a knowledge base article actually resolve chats?", "acceptedAnswer": {"@type": "Answer", "text": "It is built from real conversation transcripts, written the way the issue is actually troubleshot, step by step, and the whole team agrees on that one process so customers get a consistent answer every time."}}, {"@type": "Question", "name": "Should a support team keep adding new articles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as needed. But the original few that drive most of the volume stay the foundation, and they get the most attention."}}]}]</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        --mesh-dark: url("../assets/mesh-dark.webp");
+        --mesh-book: url("../assets/mesh-book.webp");
+        --bg:#060607;
+        --panel:#0d0e10;
+        --panel-2:#121316;
+        --line:#232529;
+        --line-soft:#1a1b1e;
+        --ink:#f2f2f0;
+        --ink-2:#b9bbbe;
+        --ink-3:#7d7f84;
+        --orange:#FB6243;
+        --navy:#28323E;
+        --radius:14px;
+        /* Article (light) palette, matched to the Book a call form page */
+        --l-head:#0a0a0b;
+        --l-body:#3d3d3a;
+        --l-muted:#5c5c57;
+        --l-line:rgba(0,0,0,0.12);
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; background:#060607; }
+      body{
+        margin:0;
+        background:transparent;
+        color:var(--ink);
+        font-family:"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size:16px;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+        position:relative;
+        overflow-x:hidden;
+      }
+      /* Page background, same as the home page: the real dark mesh image,
+         fixed and full-cover over base #060607. On article pages the whole
+         background swaps to the Book a call form mesh over #f6e7db. The swap
+         happens under the fade overlay, so there is no fade inside the page. */
+      body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background-color:#060607;
+        background-image:var(--mesh-dark);
+        background-size:cover; background-position:center top; background-repeat:no-repeat;
+      }
+      body.article-light{ color:var(--l-body); }
+      body.article-light::before{
+        background-color:#f6e7db;
+        background-image:var(--mesh-book);
+      }
+      /* Film grain, same overlay as the home page */
+      body::after{
+        content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:0.16;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      img{ max-width:100%; }
+      a{ color:inherit; }
+      [hidden]{ display:none !important; }
+      .wrap{ max-width:1160px; margin:0 auto; padding:0 clamp(18px, 4.5vw, 56px); }
+      .site-wrap{ max-width:1160px; margin:0 auto; padding:0 clamp(28px, 5.5vw, 64px); }
+      @media (max-width:640px){ .site-wrap{ padding:0 28px; } }
+
+      /* ---------- Header, copied from the home page ---------- */
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:10px;
+        min-height:52px; padding:13px 30px;
+        border-radius:3px; border:1px solid transparent;
+        font-family:inherit; font-size:15.5px; font-weight:600; line-height:1.2;
+        letter-spacing:0.01em; text-decoration:none; cursor:pointer; white-space:nowrap;
+        transition:background .18s ease, border-color .18s ease, color .18s ease;
+      }
+      .btn-white{ background:#f4f4f1; color:#0a0a0b; }
+      .btn-white:hover{ background:#ffffff; }
+      .btn:focus-visible, a:focus-visible, .nav-toggle:focus-visible{
+        outline:1px solid var(--orange); outline-offset:3px;
+      }
+      .topbar{
+        position:sticky; top:0; z-index:50;
+        background:rgba(8, 8, 10, 0.82);
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+        border-bottom:1px solid transparent;
+      }
+      .topbar.scrolled{ border-bottom-color:rgba(255,255,255,0.09); }
+      .topbar-in{
+        display:flex; align-items:center; justify-content:space-between; gap:16px;
+        min-height:68px;
+      }
+      .brand{
+        display:inline-flex; align-items:center; gap:13px;
+        text-decoration:none; min-height:44px;
+      }
+      .brand img{ width:34px; height:32px; display:block; }
+      .brand .wm{ font-weight:600; font-size:19px; letter-spacing:0.02em; color:#f4f4f1; }
+      .nav{ display:flex; align-items:center; gap:2px; }
+      .nav a.navlink{
+        display:inline-flex; align-items:center; min-height:44px; padding:8px 13px;
+        font-size:14.5px; font-weight:500; color:#93938d; text-decoration:none;
+      }
+      .nav a.navlink:hover{ color:#f4f4f1; }
+      .nav .btn{ min-height:42px; padding:9px 20px; margin-left:12px; font-size:14.5px; }
+      @media (max-width:820px){
+        .nav a.navlink{ display:none; }
+      }
+      /* Header, light variant from the home page book-light rules (article pages) */
+      body.article-light .topbar{ background:rgba(250, 240, 232, 0.84); }
+      body.article-light .topbar.scrolled{ border-bottom-color:rgba(0, 0, 0, 0.12); }
+      body.article-light .brand .wm{ color:#0a0a0b; }
+      body.article-light .nav a.navlink{ color:#5c5c57; }
+      body.article-light .nav a.navlink:hover{ color:#0a0a0b; }
+      body.article-light .topbar .btn-white{ background:#0a0a0b; color:#f4f4f1; }
+      body.article-light .topbar .btn-white:hover{ background:#000000; }
+
+      /* ---------- Hamburger menu (820px and below) ---------- */
+      .nav-toggle{
+        display:none;
+        appearance:none; background:transparent; border:1px solid transparent;
+        width:44px; height:44px; min-height:44px; margin-left:8px; padding:0;
+        cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px;
+        border-radius:3px;
+      }
+      .nav-toggle span{
+        display:block; width:20px; height:2px; background:#f4f4f1;
+        transition:transform .2s ease, opacity .2s ease;
+      }
+      body.article-light .nav-toggle span{ background:#0a0a0b; }
+      @media (max-width:820px){
+        .nav-toggle{ display:inline-flex; }
+      }
+      .mobile-menu{
+        position:absolute; top:calc(100% + 8px); right:clamp(18px, 4.5vw, 56px);
+        min-width:210px; padding:8px; z-index:55;
+        background:rgba(10, 10, 12, 0.96);
+        border:1px solid rgba(255,255,255,0.12); border-radius:10px;
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+        box-shadow:0 18px 40px rgba(0,0,0,0.35);
+        display:flex; flex-direction:column;
+      }
+      .mobile-menu a{
+        display:flex; align-items:center; min-height:44px; padding:10px 14px;
+        font-size:15px; font-weight:500; color:#f4f4f1; text-decoration:none; border-radius:6px;
+      }
+      .mobile-menu a:hover{ background:rgba(255,255,255,0.07); }
+      body.article-light .mobile-menu{
+        background:rgba(250, 240, 232, 0.97);
+        border-color:rgba(0,0,0,0.12);
+        box-shadow:0 18px 40px rgba(60,30,10,0.18);
+      }
+      body.article-light .mobile-menu a{ color:#0a0a0b; }
+      body.article-light .mobile-menu a:hover{ background:rgba(0,0,0,0.05); }
+
+      /* ---------- Fade transition overlay ----------
+         Clicking Read more fades this full-screen overlay in (showing the
+         destination page background), the view swaps underneath it, then the
+         overlay fades out so the new page fades in. It is a fade-through
+         overlay, not a crossfade of the two pages' content. */
+      .fade-overlay{
+        position:fixed; inset:0; z-index:70; pointer-events:none;
+        opacity:0; transition:opacity .45s ease;
+        background-size:cover; background-position:center top; background-repeat:no-repeat;
+      }
+      .fade-overlay.to-light{ background-color:#f6e7db; background-image:var(--mesh-book); }
+      .fade-overlay.to-dark{ background-color:#060607; background-image:var(--mesh-dark); }
+      .fade-overlay.show{ opacity:1; pointer-events:auto; }
+
+      /* ---------- Intro ---------- */
+      .intro{ padding:clamp(40px,6vw,64px) 0 4px; max-width:640px; }
+      .intro h1{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(34px, 4.8vw, 50px); line-height:1.04; font-weight:700;
+        letter-spacing:-.01em; margin:0 0 14px;
+        text-shadow:0 1px 14px rgba(0,0,0,.5), 0 0 3px rgba(0,0,0,.35);
+      }
+      .intro p{ color:var(--ink-2); margin:0; font-size:clamp(16px,1.8vw,18.5px); line-height:1.6; text-shadow:0 1px 14px rgba(0,0,0,.5), 0 0 3px rgba(0,0,0,.35); }
+      .intro p strong{ color:var(--ink); font-weight:600; }
+
+      .card:focus-visible, a:focus-visible{
+        outline:2px solid var(--orange); outline-offset:2px;
+      }
+
+      /* ---------- Card grid ---------- */
+      .grid{
+        display:grid; grid-template-columns:repeat(2, 1fr); gap:22px;
+        padding:26px 0 48px;
+      }
+      @media (max-width:760px){ .grid{ grid-template-columns:1fr; } }
+
+      .card{
+        background:linear-gradient(180deg, var(--panel-2), var(--panel));
+        border:1px solid var(--line); border-radius:var(--radius);
+        padding:22px 22px 18px; cursor:pointer; text-align:left; width:100%;
+        display:flex; flex-direction:column; gap:14px; color:inherit; font:inherit;
+        transition:border-color .18s ease;
+      }
+      .card:hover{ border-color:#3a3d42; }
+      .card-date{ color:var(--ink-3); font-size:13px; }
+      .card .post-text{ display:flex; flex-direction:column; gap:10px; }
+      .card .para{ display:block; color:var(--ink-2); font-size:15px; margin:0; text-align:left; }
+      
+      
+      .card h2{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(23px, 2.4vw, 27px); line-height:1.12; font-weight:700; margin:0; letter-spacing:-.005em;
+      }
+      
+      .chartbox{
+        border:1px solid var(--line-soft); border-radius:10px; padding:16px 16px 10px;
+        background:
+          radial-gradient(300px 160px at 95% 0%, rgba(200,203,209,.08), transparent 60%),
+          radial-gradient(340px 220px at 0% 110%, rgba(150,154,162,.12), transparent 60%),
+          #0a0b0c;
+      }
+      .chartbox svg{ display:block; width:100%; height:auto; }
+      /* The trust chart is the actual post infographic image, shown full-bleed without the chart frame */
+      .chartbox.flush{ padding:0; background:none; border:none; }
+      .chartbox.flush img{ display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line-soft); }
+      .card-foot{
+        display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:14px;
+        border-top:1px solid var(--line-soft);
+      }
+      .open{
+        display:inline-flex; align-items:center; gap:8px;
+        font-weight:600; font-size:14px; color:var(--ink);
+        border:1px solid var(--line); background:var(--panel-2);
+        padding:8px 16px; border-radius:999px; line-height:1;
+      }
+      .card:hover .open{ border-color:var(--orange); }
+      .open .arr{ color:var(--orange); }
+
+      /* ---------- Post page view (light, Book a call form background) ---------- */
+      .postview{ display:block; padding:30px 0 10px; }
+      .backrow{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:22px; }
+      .postview .btn{
+        appearance:none; border:1px solid rgba(0,0,0,0.22); background:rgba(255,255,255,0.55); color:var(--l-head);
+        font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:9px 18px; min-height:40px; cursor:pointer;
+      }
+      .postview .btn:hover{ border-color:rgba(0,0,0,0.45); }
+      .postview .btn .arr{ color:var(--orange); }
+      
+      .post{ max-width:680px; }
+      .post .meta{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; color:var(--l-muted); font-size:13px; margin-bottom:14px; }
+      .post h2{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(32px, 4.6vw, 46px); line-height:1.05; font-weight:700; margin:0 0 20px; letter-spacing:-.01em;
+        color:var(--l-head);
+      }
+      .post .chartbox{
+        margin:6px 0 26px; padding:20px 20px 12px;
+        background:rgba(255,255,255,0.55); border:1px solid var(--l-line);
+      }
+      /* The trust infographic on the article is the transparent dark-ink
+         version, so it sits directly on the light page with no panel
+         behind it, the same flush treatment as the listing card */
+      .post .chartbox.flush{
+        padding:0; background:none; border:none;
+      }
+      .post .chartbox.flush img{ border:none; border-radius:8px; }
+      .post p{ color:var(--l-body); font-size:16.5px; margin:0 0 16px; }
+      .post h3{
+        font-family:"Archivo Narrow","Archivo",sans-serif;
+        font-size:clamp(22px, 2.6vw, 27px); line-height:1.15; font-weight:700;
+        letter-spacing:-.005em; margin:30px 0 12px; color:var(--l-head);
+      }
+      .post h3:first-of-type{ margin-top:4px; }
+      .faq{ margin-top:34px; border-top:1px solid var(--l-line); padding-top:6px; }
+      .faq h3{ margin-top:20px; }
+      /* Common questions accordion: stacked full-width rows split by thin
+         dividers. Clicking a row expands the answer in place under the
+         question and flips the chevron up. One row open at a time. */
+      .faq-list{
+        border:1px solid var(--l-line); border-radius:12px;
+        background:rgba(255,255,255,0.45); overflow:hidden;
+      }
+      .faq-item + .faq-item{ border-top:1px solid var(--l-line); }
+      .faq-q{
+        display:flex; align-items:center; justify-content:space-between; gap:16px;
+        width:100%; min-height:52px; padding:15px 18px;
+        background:transparent; border:none; cursor:pointer;
+        font:inherit; font-size:16px; font-weight:600; line-height:1.35;
+        color:var(--l-head); text-align:left;
+      }
+      .faq-q:hover{ background:rgba(255,255,255,0.45); }
+      .faq-q:focus-visible{ outline:2px solid var(--orange); outline-offset:-2px; }
+      .faq-chev{
+        flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+        width:22px; height:22px; color:var(--orange);
+        transition:transform .3s ease;
+      }
+      .faq-chev svg{ display:block; }
+      .faq-q[aria-expanded="true"] .faq-chev{ transform:rotate(180deg); }
+      .faq-a{ overflow:hidden; max-height:0; transition:max-height .35s ease; }
+      .faq-a p{ margin:0; padding:0 18px 18px; color:var(--l-body); font-size:15.5px; line-height:1.6; }
+      .related{ margin-top:34px; border-top:1px solid var(--l-line); padding-top:6px; }
+      .related h3{ margin-top:20px; }
+      .related ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+      .related li a{ color:var(--l-body); text-decoration:none; font-size:15.5px; }
+      .related li a:hover{ color:var(--l-head); }
+      .related li a .arr{ color:var(--orange); }
+      .post p em{ font-style:italic; }
+      .post blockquote{
+        margin:0 0 16px; padding:2px 0 2px 18px; border-left:2px solid var(--orange);
+        color:var(--l-head); font-size:16.5px;
+      }
+      .post .source{
+        margin-top:26px; padding-top:16px; border-top:1px solid var(--l-line);
+        color:var(--l-muted); font-size:13.5px;
+      }
+      .post .source b{ color:var(--l-body); font-weight:600; }
+      .post .cta{ margin-top:32px; }
+      .cta-btn{
+        display:inline-flex; align-items:center; gap:9px;
+        background:var(--orange); color:#170c08; text-decoration:none;
+        font-weight:700; font-size:15.5px; line-height:1;
+        padding:14px 26px; min-height:48px; border-radius:999px;
+      }
+      .cta-btn:hover{ background:#ff7355; }
+      .cta-btn .arr{ font-weight:700; }
+      .postnav{ display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ transition:none !important; animation:none !important; }
+      }
+    
+      /* ---------- Static-site additions ---------- */
+      a.card{ text-decoration:none; }
+      .chartbox img{ display:block; width:100%; height:auto; border-radius:6px; }
+      .btn[aria-disabled="true"]{ opacity:.4; pointer-events:none; }
+      footer{ padding:26px 0 40px; }
+      footer .rule{
+        display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between;
+        border-top:1px solid var(--line); padding-top:18px;
+        color:var(--ink-3); font-size:13.5px;
+      }
+      footer a{ color:var(--ink-2); text-decoration:none; }
+      footer a:hover{ color:var(--ink); }
+      body.article-light footer .rule{ border-top-color:var(--l-line); color:var(--l-muted); }
+      body.article-light footer a{ color:var(--l-body); }
+      body.article-light footer a:hover{ color:var(--l-head); }
+
+    </style>
+  </head>
+  <body class="article-light">
+<header class="topbar" id="topbar">
+      <div class="site-wrap topbar-in">
+        <a class="brand" href="/" aria-label="LEVER home">
+          <img src="../assets/logo-plus.webp" alt="" width="301" height="284" />
+          <span class="wm">LEVER</span>
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a class="navlink" href="/#transform-support">What I do</a>
+          <a class="navlink" href="/#skills">Skills</a>
+          <a class="navlink" href="/#case-study">Case study</a>
+          <a class="navlink" href="/#approach">My approach</a>
+          <a class="navlink" href="/blog/">Blog</a>
+          <a class="btn btn-white" href="/#book-call">Book a call</a>
+          <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </nav>
+      </div>
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <a href="/blog/" data-fade="dark">Blog</a>
+        <a href="/#case-study">Case study</a>
+        <a href="/#book-call">Book a call</a>
+      </div>
+    </header>
+    <div class="fade-overlay to-dark show" id="fadeOverlay" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="postview">
+        <div class="backrow">
+          <a class="btn" href="/blog/" data-fade="dark"><span class="arr">&larr;</span>&nbsp; All posts</a>
+        </div>
+        <article class="post">
+          <div class="meta"><span>Dec 14, 2026</span><span>&middot;</span><span>Field notes</span></div>
+          <h2>Boil the ocean</h2>
+          <div class="chartbox"><img src="../assets/lever-infographic-8-v5.webp" alt="Text card reading: &quot;I felt like I had to boil the ocean.&quot; &quot;The answer was a lot less overwhelming.&quot;" /></div>
+          <p>I felt like I had to boil the ocean.</p>
+      <p>But the answer was staring me in the face.</p>
+      <p>70% of our support contacts came from the same handful of questions.</p>
+      <p>The biggest one was simple:</p>
+      <p>Does the product work, and how do I know?</p>
+      <p>My first instinct was to document everything. Every specification, every detail, every possible scenario.</p>
+      <p>Wrong instinct.</p>
+      <p>We needed 5–10 really good articles that addressed the questions behind that 70%.</p>
+      <p>So I went back to the support transcripts and built the articles around how we actually troubleshot each issue, step by step.</p>
+      <p>But there was another important piece.</p>
+      <p>I brought the top five articles to the entire team and the people leading the project. We walked through them together and aligned on one thing:</p>
+      <p>This is how we solve it here.</p>
+      <p>That alignment made the difference. Customers got a consistent answer regardless of who picked up the conversation.</p>
+      <p>Chat resolution reached approximately 50% using those articles alone.</p>
+      <p>And the impact went beyond support.</p>
+      <p>Those same recurring questions started shaping go-to-market decisions for future products. If something consistently drove support contacts, we looked for ways to address it before launch, ideally within the product itself.</p>
+      <p>We still create new articles as needed. But those original few remain the foundation.</p>
+      <p>Because sometimes improving support isn’t about creating more documentation.</p>
+      <p>It’s about getting the right answers in front of the right people, consistently.</p>
+          <div class="faq"><h3>Common questions</h3><div class="faq-list">
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-q-5-0" aria-expanded="false" aria-controls="faq-a-5-0"><span>How many knowledge base articles does a support team actually need?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="faq-a" id="faq-a-5-0" role="region" aria-labelledby="faq-q-5-0" hidden><p>Start with 5 to 10 really good ones. In the project described here, the same handful of questions drove 70% of support contacts, so those articles are where the work pays off.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-q-5-1" aria-expanded="false" aria-controls="faq-a-5-1"><span>What makes a knowledge base article actually resolve chats?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="faq-a" id="faq-a-5-1" role="region" aria-labelledby="faq-q-5-1" hidden><p>It is built from real conversation transcripts, written the way the issue is actually troubleshot, step by step, and the whole team agrees on that one process so customers get a consistent answer every time.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-q-5-2" aria-expanded="false" aria-controls="faq-a-5-2"><span>Should a support team keep adding new articles?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="faq-a" id="faq-a-5-2" role="region" aria-labelledby="faq-q-5-2" hidden><p>Yes, as needed. But the original few that drive most of the volume stay the foundation, and they get the most attention.</p></div></div>
+      </div></div>
+          <nav class="related" aria-label="Related posts"><h3>Keep reading</h3><ul>
+          <li><a href="what-ai-is-actually-worth-in-support.html" data-fade="light">What AI is actually worth in support <span class="arr">&rarr;</span></a></li>
+          <li><a href="why-customers-still-hate-most-of-it.html" data-fade="light">Why do customers hate AI agents <span class="arr">&rarr;</span></a></li>
+          <li><a href="what-to-build-instead.html" data-fade="light">What to build instead <span class="arr">&rarr;</span></a></li>
+          <li><a href="the-turnover-problem.html" data-fade="light">The turnover problem <span class="arr">&rarr;</span></a></li>
+          <li><a href="the-first-ten-seconds.html" data-fade="light">The first ten seconds <span class="arr">&rarr;</span></a></li>
+        </ul></nav>
+          <div class="cta"><a class="cta-btn" href="/#book-call">Book a call <span class="arr">&rarr;</span></a></div>
+        </article>
+        <div class="postnav">
+          <a class="btn" href="the-first-ten-seconds.html" data-fade="light"><span class="arr">&larr;</span>&nbsp; Newer post</a>
+          <span class="btn" aria-disabled="true">Older post &nbsp;<span class="arr">&rarr;</span></span>
+        </div>
+      </div>
+<footer>
+  <div class="rule">
+    <span>LEVER &middot; Buy back your time.</span>
+    <span><a href="/">Back to site</a> &nbsp;&middot;&nbsp; <a href="/#book-call">Book a call</a></span>
+  </div>
+</footer>
+    </div>
+    <script>
+      /* Header: scrolled hairline + hamburger menu */
+      var topbar = document.getElementById("topbar");
+      window.addEventListener("scroll", function(){
+        topbar.classList.toggle("scrolled", window.scrollY > 4);
+      }, { passive: true });
+      var navToggle = document.getElementById("navToggle");
+      var mobileMenu = document.getElementById("mobileMenu");
+      function closeMenu(){
+        mobileMenu.hidden = true;
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+      function toggleMenu(){
+        var open = mobileMenu.hidden;
+        mobileMenu.hidden = !open;
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      navToggle.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        toggleMenu();
+      });
+      mobileMenu.addEventListener("click", function(ev){ ev.stopPropagation(); });
+      var mmLinks = mobileMenu.querySelectorAll("a");
+      for (var m = 0; m < mmLinks.length; m++){
+        mmLinks[m].addEventListener("click", function(){ closeMenu(); });
+      }
+      document.addEventListener("click", function(ev){
+        if (!mobileMenu.hidden && !mobileMenu.contains(ev.target) && ev.target !== navToggle && !navToggle.contains(ev.target)) closeMenu();
+      });
+      document.addEventListener("keydown", function(ev){
+        if (ev.key === "Escape") closeMenu();
+      });
+
+      /* Fade-through transition, as in the preview: the overlay (painted
+         with the destination page background) fades in, then navigation
+         happens underneath it. Native CSS transitions plus a small
+         timeout; no video, no extra images. */
+      var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var fadeOverlay = document.getElementById("fadeOverlay");
+      function fadeTo(href, toLight){
+        if (REDUCED || !fadeOverlay){ location.href = href; return; }
+        fadeOverlay.className = "fade-overlay " + (toLight ? "to-light" : "to-dark");
+        void fadeOverlay.offsetWidth;
+        fadeOverlay.classList.add("show");
+        setTimeout(function(){ location.href = href; }, 470);
+      }
+      var fadeLinks = document.querySelectorAll("a[data-fade]");
+      for (var f = 0; f < fadeLinks.length; f++){
+        fadeLinks[f].addEventListener("click", function(ev){
+          ev.preventDefault();
+          fadeTo(this.getAttribute("href"), this.getAttribute("data-fade") === "light");
+        });
+      }
+
+      /* Common questions accordion: click a row to expand its answer in
+         place, click it again to collapse. Single-open, so opening one row
+         closes whichever row was open. Buttons give Enter and Space for
+         free, and aria-expanded tracks the state. */
+      function closeFaqItem(btn, panel){
+        btn.setAttribute("aria-expanded", "false");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        void panel.offsetHeight;
+        panel.style.maxHeight = "0px";
+        setTimeout(function(){
+          if (btn.getAttribute("aria-expanded") === "false") panel.hidden = true;
+        }, 400);
+      }
+      function openFaqItem(btn, panel){
+        btn.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
+        panel.style.maxHeight = "0px";
+        void panel.offsetHeight;
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        setTimeout(function(){
+          if (btn.getAttribute("aria-expanded") === "true") panel.style.maxHeight = "none";
+        }, 400);
+      }
+      var faqBtns = document.querySelectorAll(".faq-q");
+      for (var b = 0; b < faqBtns.length; b++){
+        faqBtns[b].addEventListener("click", function(){
+          var panel = document.getElementById(this.getAttribute("aria-controls"));
+          var wasOpen = this.getAttribute("aria-expanded") === "true";
+          var openBtns = document.querySelectorAll('.faq-q[aria-expanded="true"]');
+          for (var o = 0; o < openBtns.length; o++){
+            if (openBtns[o] !== this){
+              closeFaqItem(openBtns[o], document.getElementById(openBtns[o].getAttribute("aria-controls")));
+            }
+          }
+          if (wasOpen) closeFaqItem(this, panel);
+          else openFaqItem(this, panel);
+        });
+      }
+
+      /* Fade in on load: the dark overlay (the listing background) fades
+         out to reveal the light article page. */
+      if (fadeOverlay){
+        if (REDUCED){ fadeOverlay.classList.remove("show"); }
+        else {
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){
+              fadeOverlay.classList.remove("show");
+            });
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
