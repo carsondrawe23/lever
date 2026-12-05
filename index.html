@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Lever is an automation consultancy specializing in rebuilding support teams into customer experience teams with AI in Intercom, and connecting systems so marketplace orders and data move on their own. Book a call." />
+    <meta name="description" content="Lever rebuilds support and sales operations for hardware OEMs: Fin AI automation, SOP and team restructure, and marketplace orders automated into the ERP with Celigo. Book a call." />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <title>Lever | Support teams transformed, systems connected</title>
+    <title>Lever | Support and sales ops rebuilt for OEMs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -310,6 +310,8 @@
          paint. */
       .blog-feed {
         border: 1px solid var(--line-strong);
+        border-radius: 14px;
+        overflow: hidden;
         background: rgba(10, 10, 12, 0.55);
         box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
         display: flex; flex-direction: column;
@@ -329,6 +331,7 @@
       .feed-thumb {
         display: block; width: 100%; height: 148px; object-fit: cover; object-position: center;
         border: 1px solid var(--line-strong);
+        border-radius: 8px;
       }
       .feed-title {
         margin: 0 0 10px;
@@ -510,11 +513,32 @@
         content: ""; position: absolute; left: 0; top: 26px;
         width: 14px; height: 1px; background: var(--orange);
       }
-      /* Vision sections trimmed to headline + one tight synopsis,
-         with the rest behind the expandable card pattern. The
-         card reuses .expertise-card behaviour: hover expands on
-         desktop with no label, tap expands on mobile with the
-         small show more label. */
+      .solution-stats {
+        margin: 26px 0 0; max-width: 26em;
+        padding-top: 20px; border-top: 1px solid var(--line);
+        display: grid; gap: 16px;
+      }
+      .solution-stat {
+        margin: 0;
+        color: var(--ink); font-size: clamp(20px, 2vw, 24px);
+        font-weight: 600; line-height: 1.35; letter-spacing: -0.01em;
+      }
+      .solution-stats .stat-source {
+        margin: -6px 0 0;
+        color: var(--muted); font-size: 12.5px; font-weight: 500;
+        letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .solution-stat .stat-link {
+        color: var(--soft); font-size: 14px; font-weight: 500;
+        letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+      /* Vision sections: expanded two-column split. Text column
+         (headline, synopsis, detail, points) on one side, a 16:9
+         visual slot on the other, sides alternating between the
+         two sections. Everything renders expanded; there is no
+         collapse control. On mobile the visual sits between the
+         lede and the body copy. */
       .vision-card { max-width: 56em; }
       .vision-card .vision-synopsis {
         margin: 0; color: var(--soft); font-size: 17.5px; line-height: 1.65; max-width: 44em;
@@ -525,7 +549,93 @@
       .vision-card .vision-detail p:last-of-type { margin-bottom: 0; }
       .vision-card .vision-detail p strong { color: var(--ink); font-weight: 600; }
       .vision-card .vision-points { margin-top: 26px; }
-      .vision-sections-head { margin-bottom: 28px; }
+      .vision-sections-head { margin-bottom: 36px; }
+
+      .solution-split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        grid-template-areas: "lede visual";
+        column-gap: clamp(40px, 5vw, 64px);
+        align-items: start;
+      }
+      .solution-split.flip {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        grid-template-areas: "visual lede";
+      }
+      .solution-lede { grid-area: lede; max-width: 30em; }
+      .solution-lede h2 {
+        margin: 0 0 18px; font-size: clamp(32px, 4.2vw, 48px);
+        line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: var(--ink);
+      }
+      .solution-line {
+        margin: 0; color: var(--soft); font-size: 18.5px; line-height: 1.6;
+      }
+      .solution-proof {
+        margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.55;
+      }
+      .solution-proof strong { color: var(--orange); font-weight: 600; }
+      .solution-proof a { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+
+      /* Visual slot: framed 16:9 panel for the interactive video.
+         The placeholder fills the slot; swapping in an embed only
+         means replacing .video-slot-inner (see markup comment). */
+      .solution-visual {
+        grid-area: visual; margin: 0; align-self: start;
+        position: sticky; top: 104px;
+      }
+      .video-slot {
+        position: relative; aspect-ratio: 16 / 9;
+        border: 1px solid var(--line-strong); border-radius: 4px;
+        overflow: hidden;
+        background: #0a0a0c url("assets/mesh-dark.webp") center / cover no-repeat;
+      }
+      .video-slot::before {
+        content: ""; position: absolute; inset: 0;
+        background:
+          radial-gradient(560px 300px at 85% -10%, rgba(255, 255, 255, 0.14), transparent 62%),
+          radial-gradient(480px 300px at -10% 110%, rgba(255, 92, 28, 0.12), transparent 60%),
+          linear-gradient(180deg, rgba(6, 6, 7, 0.10), rgba(6, 6, 7, 0.38));
+      }
+      .video-slot::after {
+        content: ""; position: absolute; inset: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 2px;
+        pointer-events: none;
+      }
+      .video-slot-inner {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .video-slot-tag {
+        position: absolute; top: 16px; left: 18px;
+        display: flex; align-items: center; gap: 10px;
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 500;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+      }
+      .video-slot-tag::before { content: ""; width: 22px; height: 1px; background: var(--orange); flex: 0 0 auto; }
+      .video-slot-play {
+        width: 64px; height: 64px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        color: var(--ink); background: rgba(8, 8, 10, 0.42);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      .video-slot-play svg { width: 22px; height: 22px; margin-left: 3px; display: block; }
+      .video-slot iframe, .video-slot video {
+        position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+      }
+      /* Support demo video is square (800x800), so its slot runs 1:1
+         and the video fills the frame. Integrations stays 16:9. */
+      #video-slot-support { aspect-ratio: 1 / 1; }
+      .solution-visual figcaption { margin-top: 16px; display: grid; gap: 4px; }
+      .visual-title { font-size: 15.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+      .visual-note { font-size: 14px; color: var(--muted); line-height: 1.55; max-width: 34em; }
+      @media (max-width: 900px) {
+        .solution-split, .solution-split.flip {
+          grid-template-columns: 1fr;
+          grid-template-areas: "lede" "visual";
+        }
+        .solution-visual { position: static; margin-top: 30px; }
+      }
 
       /* Sticky Book a call: small pill that follows once the hero
          button has scrolled away. Subtle, dark, not a banner. */
@@ -1023,6 +1133,7 @@
       .fit-grid p { margin: 0 0 14px; color: var(--soft); line-height: 1.65; }
       .fit-list { margin: 0; padding: 0; list-style: none; }
       .fit-list li { padding: 13px 0 13px 28px; position: relative; color: var(--soft); border-bottom: 1px solid var(--line); line-height: 1.55; }
+      .fit-list li b { color: var(--ink); font-weight: 600; }
       .fit-list li:last-child { border-bottom: none; }
       .fit-list li::before {
         content: ""; position: absolute; left: 0; top: 24px;
@@ -1264,17 +1375,15 @@
       <div class="hero mesh">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="kicker">Automation consulting</p>
-            <h1 class="sr-only">Support teams that stay. Systems that connect.</h1>
-            <p class="sr-only">Buy back your time. Transform your support team. Less repetitive tasks = less burnout. Less turnover.</p>
-            <div class="pinwheel" id="pinwheel" aria-hidden="true"><span class="wheel" id="wheel"><span class="spoke" data-spoke="0"><span class="spoke-text"><span class="spoke-line">Buy back your time.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="1"><span class="spoke-text"><span class="spoke-line">Transform your support team.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="2"><span class="spoke-text"><span class="spoke-line">Less repetitive tasks = less burnout.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="3"><span class="spoke-text"><span class="spoke-line">Less turnover.</span><span class="type-caret"></span></span></span><img class="wheel-hub" id="wheel-hub" src="assets/logo-plus.webp" alt="" width="253" height="260" /></span></div>
-            <p class="lede"><em>Lever</em> makes customer experience and internal experience seamless, relevant, and connected. AI resolves the support volume so the experience stays consistent as you scale. Connected systems stop the retyping, and teams and roles are built for how support works now.</p>
+            <h1 class="sr-only">Support and sales operations rebuilt for hardware OEMs.</h1>
+            <p class="sr-only">Buy back your time. Lower run-rate cost. Support that scales without hiring. Orders straight into the ERP.</p>
+            <div class="pinwheel" id="pinwheel" aria-hidden="true"><span class="wheel" id="wheel"><span class="spoke" data-spoke="0"><span class="spoke-text"><span class="spoke-line">Buy back your time.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="1"><span class="spoke-text"><span class="spoke-line">Lower run-rate cost.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="2"><span class="spoke-text"><span class="spoke-line">Support that scales without hiring.</span><span class="type-caret"></span></span></span><span class="spoke" data-spoke="3"><span class="spoke-text"><span class="spoke-line">Orders straight into the ERP.</span><span class="type-caret"></span></span></span><img class="wheel-hub" id="wheel-hub" src="assets/logo-plus.webp" alt="" width="253" height="260" /></span></div>
+            <p class="lede"><em>Lever</em> rebuilds support and sales operations for hardware OEMs. AI absorbs the repeat contact volume while marketplace orders post straight into the ERP. At one hardware OEM, that meant net department cost down ~32% in year one and ~34% after that, with response times from roughly 5 hours to under one.</p>
             <div class="hero-ctas">
               <a class="btn btn-white" href="#book-call" id="hero-book-btn">Book a call</a>
-              <a class="btn btn-orange-line" href="#case-study">View case study</a>
             </div>
             <div class="hero-proofline">
-              <p>From the case study: <strong>about 60% of inquiries resolved by AI</strong>, chat resolution near 50% from a handful of core articles.</p>
+              <p>From the case study: <strong>~75% of contacts automated across SMS, chat, and voice</strong>, net department cost down ~32% in year one.</p>
               <a href="#case-study">Read the case study <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
@@ -1436,52 +1545,54 @@
 
       <section class="block" id="transform-support">
         <div class="wrap">
-          <div class="sec-head vision-sections-head">
-            <p class="sec-tag">Solutions</p>
-            <h2>Transform your support teams</h2>
-          </div>
-          <div class="expertise-card vision-card" data-expandable tabindex="0" role="button" aria-expanded="false">
-            <p class="vision-synopsis">I set up Intercom and Fin so repeat questions handle themselves and your team can focus on the conversations that need a person.</p>
-            <div class="card-more">
-              <div class="card-more-inner"><div class="vision-detail">
-                <p>If your support team spends most of the day answering the same questions, that is not a people problem. It is a setup problem. Good people burn out on repeat work, and then they leave. I fix the setup.</p>
-                <p>I implement Intercom and Fin for teams that need a new system, and I improve what is already there for teams that have one. I set Fin to handle the routine questions at the level you are comfortable with, clean up the inbox and workflows around it, and make sure the handoff to a person is clear when a conversation needs one.</p>
-                <p>What changes is the work itself. <strong>Your CSRs stop living in repeat questions and start doing real customer experience work.</strong> They have time for the harder conversations, they learn the product properly, and the job becomes one someone can build a career in. That is how a group of CSRs becomes a team of CX associates who stay.</p>
-                <ul class="vision-points">
-                  <li>New Intercom setup, or a proper cleanup of the one you have</li>
-                  <li>Fin resolving inquiries on any channel, voice, chat, email, and SMS.</li>
-                  <li>You decide how much Fin handles, I tune it from there</li>
-                  <li>Workflows and handoffs cleaned up so the day runs simpler</li>
-                </ul>
-              </div></div>
+          <div class="solution-split">
+            <div class="solution-lede">
+              <h2>Transform your team around the new age of AI.</h2>
+              <p class="solution-line">Connect your agent to your internal systems to resolve complex queries.</p>
+              <div class="solution-stats">
+                <p class="solution-stat">Fin resolves an average of 76% of conversations.</p>
+                <p class="solution-stat">12,000+ support teams use Fin.</p>
+                <p class="solution-stat">~34% lower cost per contact, ~75% of contacts automated. <a class="stat-link" href="#case-study">See the case study</a></p>
+              </div>
             </div>
-            <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <figure class="solution-visual">
+              <div class="video-slot" id="video-slot-support" data-video-slot="support">
+                <video src="assets/fin-demo.mp4" poster="assets/fin-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo: the Fin AI assistant returns a warranty replacement tracking number, then answers a stock question and flags the supply chain team" onclick="this.currentTime=0;this.play()"></video>
+              </div>
+              <figcaption>
+                <span class="visual-title">Warranty tracking and a stock question, resolved end to end</span>
+                <span class="visual-note">Tracking pulled from internal systems, the restock date answered, and the supply chain team flagged before the customer has to ask twice.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
       <section class="block alt" id="connect-systems">
         <div class="wrap">
-          <div class="sec-head vision-sections-head">
-            <p class="sec-tag">Integrations</p>
-            <h2>Connect your systems, automate the repetitive</h2>
-          </div>
-          <div class="expertise-card vision-card" data-expandable tabindex="0" role="button" aria-expanded="false">
-            <p class="vision-synopsis">I connect the systems you already run so orders and data move on their own, no retyping by hand.</p>
-            <div class="card-more">
-              <div class="card-more-inner"><div class="vision-detail">
-                <p>Most small teams do not have a software problem. They have a gap between softwares. An order lives in one place, customer details in another, and a person copies it all across by hand. That copying is the monotonous work, and it is where mistakes happen.</p>
-                <p>I use Celigo to connect the systems you already run, marketplaces, your CRM, your support tools, and your ERP, so data moves on its own. Marketplace orders go straight into your ERP, checked as they come in. Anything that looks off gets flagged for a person instead of sitting in an inbox.</p>
-                <p>Once the systems talk to each other, I can build the more advanced workflows on top. <strong>Follow ups, checks, and handoffs happen without someone having to remember them.</strong> Your team stops retyping and gets that time back for work that actually needs them.</p>
-                <ul class="vision-points">
-                  <li>Celigo integrations between the tools you already have</li>
-                  <li>Marketplace orders straight into Dynamics 365 F&amp;O and other ERPs</li>
-                  <li>Errors flagged and surfaced, not buried in an inbox</li>
-                  <li>Workflows that remove retyping, copying, and manual checks</li>
-                </ul>
-              </div></div>
+          <div class="solution-split flip">
+            <div class="solution-lede">
+              <h2>Your systems, connected.</h2>
+              <p class="solution-line">I connect your ERP, CRM, marketplaces, and support tools on Celigo, so data moves between them on its own and nobody re-keys orders or customer records by hand.</p>
+              <div class="solution-stats">
+                <p class="solution-stat">Celigo moves 60 billion+ transactions a month.</p>
+                <p class="solution-stat">96% of exceptions resolve without manual intervention.</p>
+                <p class="solution-stat">Marketplace order entry went from 2-3 hours a day to 5-10 minutes. <a class="stat-link" href="#case-study">See the case study</a></p>
+              </div>
             </div>
-            <span class="card-show-more" aria-hidden="true"><span class="card-show-more-text">Learn more</span><span class="card-show-more-icon"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <figure class="solution-visual">
+              <div class="video-slot" id="video-slot-integrations" data-video-slot="integrations" role="img" aria-label="Interactive walkthrough video placeholder">
+                <!-- Video swap-in: replace .video-slot-inner below with the interactive video embed (iframe or video element). The frame holds 16:9 and the embed fills the slot. -->
+                <div class="video-slot-inner">
+                  <span class="video-slot-tag">Interactive walkthrough</span>
+                  <span class="video-slot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6.5v11l9-5.5-9-5.5Z" fill="currentColor"/></svg></span>
+                </div>
+              </div>
+              <figcaption>
+                <span class="visual-title">An order moving between systems on its own</span>
+                <span class="visual-note">Checked on the way in. Anything that looks off gets flagged for a person.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -1489,9 +1600,8 @@
       <section class="block light-flip" id="skills">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">Solutions</p>
             <h2>What changes, not just what I use</h2>
-            <p>You probably don&rsquo;t need new software. I build inside what your team already uses, and I connect the tools that don&rsquo;t talk to each other. Open a card for the detail and the stack behind it.</p>
+            <p>You probably don&rsquo;t need new software. I build inside what your team already uses, and I connect the tools that don&rsquo;t talk to each other. Whatever gets built, I stay accountable for what it produces, measured in your numbers: cost per contact, response time, order-entry hours. Open a card for the detail and the stack behind it.</p>
           </div>
           <div class="skills-grid">
             <div class="skill" data-expandable tabindex="0" role="button" aria-expanded="false">
@@ -1502,7 +1612,7 @@
               </ul>
               <div class="card-more">
                 <div class="card-more-inner"><div>
-                  <p>I work in Intercom and Fin, connected to whatever your team already relies on, an ERP, a CRM, or another external source, so answers are grounded in your real data. Fin resolves inquiries on any channel, voice, chat, email, and SMS, at the level you are comfortable with.</p>
+                  <p>I work in Intercom and Fin, connected to whatever your team already relies on, an ERP, a CRM, or another external source, so answers are grounded in your real data. Fin resolves inquiries on voice, chat, and SMS, with email available in the same setup, at the level you are comfortable with.</p>
                   <ul class="lead-points">
                     <li>Knowledge base material refined for AI parsing, done by me or taught to your team</li>
                     <li>SOPs audited so the process behind the answers actually holds up</li>
@@ -1514,15 +1624,15 @@
             </div>
             <div class="skill" data-expandable tabindex="0" role="button" aria-expanded="false">
               <h3>Connect your systems</h3>
-              <p>Orders and data move between your tools on their own, so nobody is retyping the same information from one system into another.</p>
+              <p>Marketplace orders and data move between your tools on their own, so nobody is retyping the same information from one system into another.</p>
               <ul class="chips">
-                <li>Celigo</li><li>Power Automate</li><li>Any ERP or CRM</li><li>SQL</li><li>Snowflake</li>
+                <li>Celigo</li><li>Power Automate</li><li>SQL</li><li>Snowflake</li><li>Any ERP or CRM</li>
               </ul>
               <div class="card-more">
                 <div class="card-more-inner"><div>
-                  <p>I connect the stack you already run: Celigo and Power Automate alongside any ERP or CRM, SQL databases, Snowflake, and the rest, synced so the same record looks the same everywhere. Errors get flagged and surfaced instead of landing in someone&rsquo;s inbox.</p>
+                  <p>Celigo moves marketplace and reseller portal orders into your ERP and keeps records synced between systems, so the same order looks the same everywhere and errors surface instead of sitting in an inbox. Power Automate handles the smaller internal handoffs inside the Microsoft stack, the approvals and notifications that otherwise wait on someone remembering. Where reporting needs it, SQL and Snowflake put clean operational data behind the decisions, so lead-time and backlog questions get answered from data instead of inboxes.</p>
                   <ul class="lead-points">
-                    <li>The popular one: marketplace orders from Amazon, Best Buy, and others straight into your ERP</li>
+                    <li>The popular one: marketplace orders from Amazon, Best Buy, eBay, and reseller portals straight into your ERP</li>
                     <li>Data synced between tools instead of copied by hand</li>
                     <li>Workflows built on top once the systems actually talk to each other</li>
                   </ul>
@@ -1554,14 +1664,13 @@
       <section class="block" id="work">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">Case study</p>
             <h2>A closer look at the work</h2>
             <p>High level is useful, but detail is where you can judge the work. One engagement is documented in full on its own page: the problem, what was built, how it was rolled out, and the measured results.</p>
           </div>
           <div class="teaser">
             <div>
-              <h3>A support operation rebuilt, and the systems connected behind it</h3>
-              <p>A whole support department restructured around Intercom and Fin, with a new SOP deck and a knowledge base built where none existed before, plus marketplace orders integrated into the ERP. The full breakdown, including outcomes, is on the case study page.</p>
+              <h3>A hardware OEM&rsquo;s support and sales ops, rebuilt</h3>
+              <p>Support and sales operations rebuilt around Intercom and Fin AI, SOPs audited and teams cross-trained, marketplace orders automated into the ERP with Celigo. Net department cost down about a third, response times from roughly 5 hours to under one. The full breakdown is on the case study page.</p>
             </div>
             <div>
               <a class="btn btn-white" href="#case-study">Read the case study</a>
@@ -1573,38 +1682,37 @@
       <section class="block alt" id="approach">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">Process</p>
             <h2>How I work, start to finish</h2>
           </div>
           <div class="steps approach">
             <div class="step">
               <div class="n">STEP 1</div>
-              <h3>Diagnose</h3>
-              <p>We talk over a call about what you need, the gaps you are seeing in the infrastructure behind your customer experience, your tech stack, and your vision for where it should go.</p>
+              <h3>Analyze</h3>
+              <p>We start with where the time and money are going: contact volume and what drives it, response times, marketplace order-entry hours, and what your current tooling costs you. That picture decides what is worth building first.</p>
             </div>
             <div class="step">
               <div class="n">STEP 2</div>
               <h3>Plan</h3>
-              <p>I put together what I think it takes to execute your vision: the hours needed to get there, the factors to consider, the limitations, and what you can expect.</p>
+              <p>I lay out the build in sequence: what gets automated first, what it connects to, the limitations to plan around, and what you can expect at each stage. No surprises about scope halfway through.</p>
             </div>
             <div class="step">
               <div class="n">STEP 3</div>
-              <h3>Execute</h3>
-              <p>Now we build. We meet once a week, 30 minutes at no charge, until the initiatives are built. It matters that the person who will support this long term is on those calls, and the strategy owner too, if that is someone different.</p>
+              <h3>Build</h3>
+              <p>Now we build. Weekly 30-minute working sessions are included in the engagement while the build runs, so decisions get made with the people who will run the systems after launch, and the strategy owner too, if that is someone different.</p>
             </div>
             <div class="step">
               <div class="n">STEP 4</div>
-              <h3>Support</h3>
-              <p>I train your team and give them resources while we build. You can also add hours at my support rate for the times you are in a pinch, unsure how to move forward, or just need a hand. I am here to help.</p>
+              <h3>Measure</h3>
+              <p>We check the numbers against where we started: cost per contact, response time, hours spent on manual entry. If something is not moving, we fix it or cut it. The systems have to earn their place.</p>
             </div>
             <div class="step">
               <div class="n">STEP 5</div>
-              <h3>Stay in touch</h3>
-              <p>I am interested in the success and wellbeing of every company I help. Stay in touch, and let&rsquo;s grab lunch sometime.</p>
+              <h3>Support</h3>
+              <p>I train your team while we build, so the systems are yours to run. After launch, ongoing support covers tuning, new workflows, and fixes as volume and products change. Support terms are set per engagement, in writing, before we start.</p>
             </div>
           </div>
           <div class="mid-cta">
-            <p>Not sure which process is costing you the most? That&rsquo;s fine. That&rsquo;s most of the first call.</p>
+            <p>Order entry, quoting, lead times, or support load. Whichever is costing you the most, that is where we start.</p>
             <a class="btn btn-white" href="#book-call">Book a call</a>
           </div>
         </div>
@@ -1613,24 +1721,27 @@
       <section class="block" id="fit">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">Who it&rsquo;s for</p>
-            <h2>Small teams where everybody wears a lot of hats</h2>
+            <h2>Built for hardware OEMs</h2>
           </div>
           <div class="fit-grid">
             <div>
-              <h3>A good fit looks like this</h3>
+              <h3>The profile</h3>
               <ul class="fit-list">
-                <li>A small to medium-sized business, where the same few people do a bit of everything</li>
-                <li>An operations or customer experience leader who can see the manual work stacking up</li>
-                <li>Orders coming in from marketplaces that still get handled by hand</li>
-                <li>A support team answering the same questions all day</li>
-                <li>Tools that don&rsquo;t talk to each other, like a CRM over here and an ERP over there</li>
+                <li>A hardware OEM in the $10M to $100M range, selling B2B, B2C, or both</li>
+                <li>Marketplace and reseller portal orders still keyed into the ERP by hand</li>
+                <li>A support team buried in repeat questions about orders, tracking, and product basics</li>
+                <li>Sales ops and support working in silos, with coverage gaps when someone is out</li>
+                <li>An owner or ops leader who wants the numbers to move, not another tool</li>
               </ul>
             </div>
             <div>
-              <h3>Where this comes up most</h3>
-              <p>Consumer brands that sell on marketplaces, small SaaS companies with a real support load, clinics, trades and home services, hospitality and events, professional services, and membership organizations.</p>
-              <p>If your business isn&rsquo;t on that list but the busywork sounds familiar, reach out anyway. Repetition looks pretty much the same everywhere.</p>
+              <h3>The four places it costs you</h3>
+              <ul class="fit-list">
+                <li><b>Order entry.</b> Marketplace and portal orders retyped into the ERP, hours a day, with re-keying errors to match.</li>
+                <li><b>Quoting.</b> Quotes assembled by hand from price lists and inboxes, slow to turn around and hard to keep consistent.</li>
+                <li><b>Lead-time communication.</b> Customers and dealers asking where orders stand, answered by whoever can dig it up.</li>
+                <li><b>Support load.</b> The same product and order questions all day, across chat, phone, and text, while headcount grows with volume.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1639,7 +1750,6 @@
       <section class="block alt" id="about">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">About</p>
             <h2>I&rsquo;m Carson</h2>
           </div>
           <div class="about-grid">
@@ -1649,8 +1759,8 @@
             </figure>
             <div class="about-copy">
               <p>I&rsquo;m Carson Drawe, founder of <em>lever</em>. My background is in customer experience leadership and operations, and the work I kept being handed was the same work I now do as a consultant: connecting systems that don&rsquo;t talk to each other, and rebuilding support operations so teams spend less time on repeat questions and more time on customers.</p>
-              <p>That means <b>hands-on depth in Intercom and Fin AI, Celigo integrations, and the Microsoft stack, including Dynamics 365 Finance and Operations</b>, paired with the operational side: how a queue actually runs, where time leaks, and what is worth automating first.</p>
-              <p><em>lever</em> exists because smaller companies have the same busywork problems larger ones do. They just rarely have someone whose job it is to fix them properly.</p>
+              <p>That means <b>hands-on depth in Intercom, Fin AI, and Celigo</b>, paired with the operational side: how a queue actually runs, where time leaks, and what is worth automating first.</p>
+              <p><em>lever</em> exists because OEM operations leak time in the same places: orders retyped by hand, quotes assembled slowly, lead-time questions answered one by one, support queues full of repeats. I rebuild those operations so the work moves on its own.</p>
               <p>When you book a call, you get me. Not a salesperson, not an account manager. The same person who builds the thing is the person you talked to first.</p>
               <p class="sig">Carson Drawe</p>
             </div>
@@ -1661,7 +1771,6 @@
 
       <div class="book mesh" id="book">
         <div class="wrap book-in">
-          <p class="kicker">Book a call</p>
           <h2>Tell me where the work is piling up.</h2>
           <p>Support, orders, or the data that moves between them. That&rsquo;s exactly the kind of thing I like digging into.</p>
           <div class="book-ctas">
@@ -1681,14 +1790,13 @@
         <div class="wrap hero-grid">
           <div>
             <a class="back-link" href="#top">&larr; Back to home</a>
-            <p class="kicker" style="margin-top:28px;">Case study</p>
-            <h1>A mid-size hardware tech company</h1>
-            <p class="lede">This page documents the work in detail: a support operation rebuilt in Intercom with Fin AI for its consumer brand, the department restructured with a new SOP deck and a knowledge base built from scratch, and marketplace orders integrated into the ERP. This is where the proof belongs, with the numbers attached.</p>
+            <h1 style="margin-top:52px;">Rebuilding support and sales ops for faster execution and lower run-rate cost</h1>
+            <p class="lede">A practical breakdown of rebuilding a support and sales operations function for a hardware tech OEM: replacing legacy tooling, cross-training support and sales ops, automating inbound contact volume with Fin AI, and connecting marketplace orders into the ERP with Celigo.</p>
             <div class="case-meta">
-              <span><strong>Company</strong>A mid-size hardware tech company</span>
-              <span><strong>Consumer brand</strong>The company&rsquo;s consumer brand</span>
-              <span><strong>Focus</strong>Support transformation, ERP order automation</span>
-              <span><strong>Platforms</strong>Intercom, Fin AI, Celigo, Dynamics 365 F&amp;O</span>
+              <span><strong>Client profile</strong>Hardware Tech OEM (B2B &amp; B2C)</span>
+              <span><strong>Scope</strong>Automate inbound contact volume with Fin AI, SOP &amp; team restructure, ERP order automation</span>
+              <span><strong>Core systems</strong>Intercom, Fin AI, Celigo, ERP</span>
+              <span><strong>Savings basis</strong>Net department run-rate savings after platform &amp; one-time implementation costs, measured by percentage (no dollar promises)</span>
             </div>
           </div>
         </div>
@@ -1697,20 +1805,20 @@
       <div class="proof" aria-label="Results">
         <div class="wrap proof-grid">
           <div class="stat">
-            <div class="num">$150,000+</div>
-            <div class="lbl">in annual spend saved by automations built at a mid-size hardware tech company, a lot of it built on the Microsoft stack</div>
+            <div class="num">~32% / ~34%</div>
+            <div class="lbl">net department cost reduction in Year 1 (~32%) and Year 2+ (~34%), after platform and one-time implementation costs</div>
           </div>
           <div class="stat">
-            <div class="num">~60%</div>
-            <div class="lbl">of all customer support inquiries automated for the company&rsquo;s consumer brand</div>
+            <div class="num">~34%</div>
+            <div class="lbl">lower cost per contact at flat inquiry volume</div>
           </div>
           <div class="stat">
-            <div class="num">85%</div>
-            <div class="lbl">of chat inquiries handled automatically by Fin AI in Intercom</div>
+            <div class="num">~75%</div>
+            <div class="lbl">automated across active channels: 97% SMS, 85% chat, 43% voice. Email available in the setup, not launched here</div>
           </div>
           <div class="stat">
-            <div class="num">40%</div>
-            <div class="lbl">of voice calls automated, with Fin running on any channel: voice, chat, email, and SMS</div>
+            <div class="num">&lt; 1 hr</div>
+            <div class="lbl">normal response time after the SOP audit and cross-training, down from roughly 5 hours</div>
           </div>
         </div>
       </div>
@@ -1718,43 +1826,43 @@
       <section class="block">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-tag">Context</p>
-            <h2>The work, in full</h2>
-            <p>At the company I manage customer experience. A big part of that role has been rebuilding the support operation and building the automations around it: Intercom and Fin AI for support, a department restructured properly, and integrations between marketplaces and the ERP, with internal reporting put on a schedule along the way. The two projects below are that work, broken down the way I would break down any engagement: the problem, what was built, and the result.</p>
+            <p class="sec-tag">Operational breakdown</p>
+            <h2>What changed, and how the numbers held up</h2>
+            <p>Every OEM&rsquo;s baseline headcount, order mix, and existing software footprint looks different, so results are shared as percentages and operational shifts rather than fixed dollar promises. Here is how the department and workflows were rebuilt.</p>
           </div>
           <div class="cases">
             <article class="case">
               <div class="body">
                 <span class="plat-tag">Intercom, Fin AI</span>
-                <h3>Automating about 60% of support questions for the company&rsquo;s consumer brand</h3>
-                <p><b>The problem.</b> It is the company&rsquo;s consumer brand. The support team was answering the same questions over and over, on chat, on the phone, in email. Good people spending their whole day on repeat, with no real structure behind them: no proper SOPs, and no knowledge base at all.</p>
-                <p><b>What I built.</b> I implemented Intercom as the support platform and rolled out Fin AI across any channel, voice, chat, email, and SMS. The rebuild went past the tool, though. I restructured the whole department, wrote a new SOP deck so the team works the same way every time, and created a knowledge base where none existed before, which is also what Fin answers from. The internal processes around all of it got cleaned up too, which made the team&rsquo;s day to day a lot simpler.</p>
-                <p><b>The result.</b> About 60% of all inquiries get handled automatically now. Customers get faster answers, and it improved things for the team too, not just the customers.</p>
+                <h3>Breaking down silos between support and sales ops</h3>
+                <p><b>Where things stood before.</b> Support and sales operations worked in silos while routine inquiries piled up, emails routinely sat for days, normal responses took roughly 5 hours, and legacy tooling added cost without fixing slow handoffs or missing SOPs.</p>
+                <p><b>What was rebuilt.</b> Replaced heavy legacy support tooling with Intercom and Fin AI, audited and documented SOPs and knowledge resources, and cross-trained support on sales ops and order entry so coverage stayed consistent across teams. Fin AI automated roughly 75% of contacts across active channels: 97% on SMS, 85% on chat, and 43% on voice (email was available in the platform setup but not launched in this case).</p>
+                <p><b>What shifted in operations.</b> Median response time improved from roughly 5 hours down to under an hour for normal responses, while net department run-rate costs dropped by ~32% in Year 1 and ~34% in Year 2+ after platform and one-time implementation costs, with ~34% lower cost per contact at flat volume.</p>
               </div>
               <div class="case-results">
-                <div class="r"><div class="num">~60%</div><div class="lbl">of all support inquiries automated</div></div>
-                <div class="r"><div class="num">85%</div><div class="lbl">of chat handled automatically</div></div>
-                <div class="r"><div class="num">40%</div><div class="lbl">of voice calls automated</div></div>
+                <div class="r"><div class="num">97% / 85% / 43%</div><div class="lbl">automation by active channel: SMS (97%), chat (85%), voice (43%), ~75% overall. Email unlaunched here</div></div>
+                <div class="r"><div class="num">~32%&ndash;34%</div><div class="lbl">net department cost reduction, Year 1 and Year 2+, net of platform and implementation</div></div>
+                <div class="r"><div class="num">&lt; 1 hr</div><div class="lbl">typical response time post-restructure, vs. roughly 5 hours previously</div></div>
               </div>
             </article>
 
             <article class="case">
               <div class="body">
-                <span class="plat-tag">Celigo, Integration</span>
-                <h3>Marketplace orders going straight into the ERP</h3>
-                <p><b>The problem.</b> The company sells through marketplaces like Amazon and Best Buy. Those orders were getting processed into the ERP by hand. Slow, boring, and easy to mess up.</p>
-                <p><b>What I built.</b> An integration built with Celigo that takes marketplace orders and processes them automatically into Dynamics 365 Finance and Operations. A sale on Amazon becomes an order in the system without anyone re-typing it. Errors get flagged and handled instead of sitting in somebody&rsquo;s inbox.</p>
-                <p><b>The result.</b> That manual step is just gone. It is one of the automations that adds up to upwards of $150,000 in annual spend saved at the company.</p>
+                <span class="plat-tag">Celigo &middot; ERP order automation</span>
+                <h3>Moving marketplace orders straight into the ERP</h3>
+                <p><b>Where things stood before.</b> Marketplace and portal orders, including orders from Amazon Seller Central, Best Buy, eBay, and any reseller with an orders portal, required manual re-entry into the ERP, consuming 2&ndash;3 hours out of someone&rsquo;s day and creating avoidable re-keying errors and delays.</p>
+                <p><b>What was built.</b> Implemented Celigo to move marketplace orders straight into the ERP from Amazon Seller Central, Best Buy, eBay, and other reseller order portals, surfacing exceptions and errors cleanly rather than letting them sit unnoticed in manual queues.</p>
+                <p><b>What shifted in operations.</b> Marketplace order entry moved from 2&ndash;3 hours out of someone&rsquo;s day down to 5&ndash;10 minutes spent checking the automations and resolving possible errors.</p>
               </div>
               <div class="case-results">
-                <div class="r"><div class="txt">Amazon and Best Buy, straight into Dynamics 365 F&amp;O</div><div class="lbl">marketplace sales processed automatically into the ERP</div></div>
-                <div class="r"><div class="num">$150,000+</div><div class="lbl">in annual spend saved across the automations built at the company</div></div>
+                <div class="r"><div class="num">2&ndash;3 hrs &rarr; 5&ndash;10 min</div><div class="lbl">daily time on marketplace order entry, now spent checking automations and resolving errors</div></div>
+                <div class="r"><div class="txt">Celigo &rarr; ERP</div><div class="lbl">automated marketplace order flow from Amazon Seller Central, Best Buy, eBay &amp; reseller portals into the ERP</div></div>
               </div>
             </article>
           </div>
 
           <div class="mid-cta">
-            <p>Similar manual work sitting in your operation? Start with a short call and we will find the first project worth doing.</p>
+            <p>Want to see where manual handoffs or tool overhead are costing your operation? Start with a short call, no upfront commitment required.</p>
             <a class="btn btn-white" href="#book-call">Book a call</a>
           </div>
           <p style="margin-top:36px;"><a class="back-link" href="#top">&larr; Back to home</a></p>
@@ -1770,8 +1878,7 @@
         <div class="wrap hero-grid">
           <div>
             <a class="back-link" href="#top">&larr; Back to home</a>
-            <p class="kicker" style="margin-top:28px;">Book a call</p>
-            <h1>Start with a short call.</h1>
+            <h1 style="margin-top:52px;">Start with a short call.</h1>
             <p class="lede">Leave your details and I&rsquo;ll get back to you to set up a time.</p>
           </div>
         </div>
@@ -1780,7 +1887,7 @@
       <section class="block" style="padding-top:24px;">
         <div class="wrap">
           <div class="bookform-wrap">
-            <form class="bookform" id="book-form" method="post" action="https://formsubmit.co/cdrawe@leverconsultingservices.com">
+            <form class="bookform" id="book-form" method="post" action="https://formsubmit.co/973b1a66245fabf119d1f87b292dcaa8">
               <!-- FormSubmit (formsubmit.co) emails each submission to Carson.
                    _next is the no-JavaScript fallback return address; with
                    JavaScript on, the submit handler below sends via AJAX and
@@ -2060,7 +2167,7 @@
             var btnText = btn.textContent;
             btn.disabled = true;
             btn.textContent = 'Sending…';
-            fetch('https://formsubmit.co/ajax/' + mailAddr, {
+            fetch('https://formsubmit.co/ajax/973b1a66245fabf119d1f87b292dcaa8', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
